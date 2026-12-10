@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import {
   JetBrains_Mono,
-  Outfit,
+  Manrope,
   Plus_Jakarta_Sans,
   Quicksand,
 } from "next/font/google";
@@ -20,10 +20,10 @@ const quicksand = Quicksand({
   weight: ["500", "600", "700"],
 });
 
-const outfit = Outfit({
-  variable: "--font-display-outfit",
+const manrope = Manrope({
+  variable: "--font-display-manrope",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${quicksand.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${quicksand.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased selection:bg-brand selection:text-white">
         {children}
