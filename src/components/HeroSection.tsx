@@ -149,86 +149,100 @@ export default function HeroSection() {
       id="top"
       className="relative overflow-hidden bg-bg pt-20 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-18 lg:pb-6"
     >
-      {/* Background Architectural Wireframe Sketch (Right Side, Parallax on Scroll) */}
+      {/* Background Architectural Wireframe Sketch Anchored to Upper-Right Showcase Shoulder */}
       <motion.div
         aria-hidden="true"
-        initial={{ opacity: 0, x: 24 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="hero-sketch-parallax pointer-events-none absolute top-14 -right-6 z-0 hidden h-[360px] w-[540px] select-none will-change-transform lg:block lg:top-14 lg:-right-2 lg:h-[430px] lg:w-[660px] xl:right-2"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="hero-sketch-parallax pointer-events-none absolute top-28 -right-8 z-0 hidden h-[340px] w-[520px] select-none will-change-transform lg:block lg:top-24 lg:right-2 lg:h-[380px] lg:w-[600px] xl:right-8"
       >
-        <div className="relative h-full w-full [mask-image:radial-gradient(ellipse_80%_75%_at_68%_48%,black_34%,transparent_80%)]">
+        <div className="relative h-full w-full [mask-image:radial-gradient(ellipse_78%_72%_at_65%_45%,black_32%,transparent_78%)]">
           <Image
             src="/img/hero-sketch-v2.jpg"
             alt=""
             fill
             priority
-            sizes="660px"
-            className="object-contain object-right opacity-[0.42] mix-blend-multiply"
+            sizes="600px"
+            className="object-contain object-right opacity-[0.44] mix-blend-multiply"
           />
         </div>
       </motion.div>
 
-      {/* Left Vertical Editorial Scroll Cue */}
+      {/* Left Vertical Editorial Scroll Cue Leading to Next Section */}
       <div
         aria-hidden="true"
-        className="hero-scroll-cue pointer-events-none absolute bottom-16 left-5 z-20 hidden flex-col items-center gap-3 xl:flex 2xl:left-10"
+        className="hero-scroll-cue pointer-events-none absolute bottom-0 left-5 z-20 hidden flex-col items-center gap-3 xl:flex 2xl:left-10"
       >
-        <span className="h-10 w-px bg-ink/15" />
-        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
         <span className="font-mono-num text-[10px] tracking-[0.22em] text-muted uppercase [writing-mode:vertical-rl] rotate-180">
           Scroll to explore
         </span>
+        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+        <span className="h-14 w-px bg-ink/15" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">
-        {/* Compact Centered Header Lockup */}
+        {/* Asymmetric Architectural Editorial Header Lockup */}
         <div
           ref={headerRef}
-          className="relative z-20 mx-auto max-w-4xl text-center will-change-transform"
+          className="relative z-20 grid items-end gap-6 will-change-transform lg:grid-cols-12 lg:gap-10"
         >
-          <h1 className="font-display text-4xl font-bold leading-[1.02] text-ink sm:text-5xl lg:text-[3.85rem]">
-            <WordSlideReveal text="Kerala's Largest" className="block" />
-            <span className="block">
-              <span className="text-brand">
-                <WordSlideReveal text="Gated Community " delay={0.14} />
+          <div className="lg:col-span-7">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="h-px w-8 bg-brand" />
+              <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+                Est. 2005 · Palakkad · Thrissur · Ottapalam
               </span>
-              <WordSlideReveal text="Villas." delay={0.26} />
-            </span>
-          </h1>
+            </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-base"
-          >
-            Over 20 years and 1,000+ families across Palakkad, Ottapalam, and
-            Thrissur.
-          </motion.p>
+            <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-tight text-ink sm:text-5xl lg:text-[3.9rem]">
+              <WordSlideReveal text="Kerala's Largest" className="block" />
+              <span className="block">
+                <span
+                  style={{ fontFamily: "var(--font-editorial)" }}
+                  className="text-[1.08em] font-normal italic text-brand"
+                >
+                  <WordSlideReveal text="Gated Community " delay={0.14} />
+                </span>
+                <WordSlideReveal text="Villas." delay={0.26} />
+              </span>
+            </h1>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.38 }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-3.5"
-          >
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(228,18,43,0.24)] transition hover:bg-brand-dark"
+          <div className="lg:col-span-5 lg:pb-1">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="max-w-md text-sm leading-relaxed text-muted sm:text-base"
             >
-              Explore Communities
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+              Clear-title villa enclaves crafted over two decades for more than
+              1,000 families across Kerala.
+            </motion.p>
 
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-7 py-3 text-sm font-semibold text-ink shadow-sm transition hover:border-ink hover:bg-ink hover:text-white"
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.36 }}
+              className="mt-5 flex flex-wrap items-center gap-3.5"
             >
-              Request Quote
-            </button>
-          </motion.div>
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(228,18,43,0.24)] transition hover:bg-brand-dark"
+              >
+                Explore Communities
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-7 py-3 text-sm font-semibold text-ink shadow-sm transition hover:border-ink hover:bg-ink hover:text-white"
+              >
+                Request Quote
+              </button>
+            </motion.div>
+          </div>
         </div>
 
         {/* Full-Width Uncut Architectural Villa Showcase with Carved Corner Notches */}
@@ -236,12 +250,17 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-6"
+          className="mt-7"
         >
           <div
             ref={stageRef}
-            className="relative mx-auto h-[46vh] min-h-[340px] w-full max-w-[84rem] overflow-hidden rounded-[2rem] bg-ink shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:h-[52vh] lg:h-[58vh]"
+            className="relative mx-auto h-[46vh] min-h-[340px] w-full max-w-[84rem] overflow-hidden rounded-[2rem] bg-ink ring-1 ring-ink/10 shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:h-[52vh] lg:h-[58vh]"
           >
+            {/* Subtle Architectural Frame Spec Tag */}
+            <div className="pointer-events-none absolute top-4 left-4 z-20 hidden items-center gap-2 rounded-full bg-ink/55 px-3.5 py-1.5 font-mono-num text-[10px] font-semibold tracking-[0.18em] text-white/90 uppercase backdrop-blur-md sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+              Elevation 0{slideIdx + 1} / 0{HERO_SLIDES.length}
+            </div>
             <AnimatePresence mode="sync">
               <motion.div
                 key={currentSlide.src}

@@ -23,6 +23,7 @@
   --font-sans: var(--font-jakarta);
   --font-head: var(--font-quicksand);
   --font-display: var(--font-space);
+  --font-editorial: var(--font-editorial);
   --font-mono: var(--font-jetbrains);
 }
 
