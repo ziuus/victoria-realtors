@@ -224,12 +224,12 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Dynamic Per-Slide Villa Frame tucked gently under the hero CTAs for a larger stage */}
+        {/* Dynamic Per-Slide Villa Frame with generous gap under CTA buttons */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative z-10 mt-2 sm:-mt-3 lg:-mt-6"
+          className="relative z-10 mt-4 sm:mt-5 lg:mt-4"
         >
           <div
             ref={portalRef}
@@ -237,7 +237,7 @@ export default function HeroSection() {
           >
             <div
               style={{ clipPath: currentFrame.clipPath }}
-              className="relative aspect-[16/7.5] w-full overflow-hidden bg-ink transition-[clip-path] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[58vh] lg:aspect-auto"
+              className="relative aspect-[16/7.5] w-full overflow-hidden bg-ink transition-[clip-path] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[55vh] lg:aspect-auto"
             >
               <AnimatePresence mode="sync">
                 <motion.img
@@ -254,7 +254,7 @@ export default function HeroSection() {
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-              {/* Dynamic Per-Villa Architectural Vector Detailing Overlay */}
+              {/* Dynamic Per-Villa Perimeter Molding & Crimson Roof Ridge (unobstructed photo interior) */}
               <svg
                 viewBox="0 0 1000 500"
                 preserveAspectRatio="none"
@@ -264,7 +264,7 @@ export default function HeroSection() {
                 <path
                   d={currentFrame.outlinePath}
                   fill="none"
-                  stroke="rgba(255,255,255,0.88)"
+                  stroke="rgba(255,255,255,0.9)"
                   strokeWidth="4"
                   vectorEffect="non-scaling-stroke"
                   className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -279,30 +279,6 @@ export default function HeroSection() {
                   strokeLinejoin="miter"
                   vectorEffect="non-scaling-stroke"
                   className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                />
-
-                {currentFrame.bayLines.map(([x1, y1, x2, y2], bIdx) => (
-                  <line
-                    key={bIdx}
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    stroke="rgba(255,255,255,0.24)"
-                    strokeWidth="1.5"
-                    vectorEffect="non-scaling-stroke"
-                    className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  />
-                ))}
-
-                <line
-                  x1="20"
-                  y1="494"
-                  x2="240"
-                  y2="494"
-                  stroke="#e4122b"
-                  strokeWidth="4"
-                  vectorEffect="non-scaling-stroke"
                 />
               </svg>
 
