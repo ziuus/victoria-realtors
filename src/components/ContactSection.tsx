@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT_INFO, PROJECTS } from "@/data/victoria";
 import { ScrollReveal } from "@/components/ui/MotionPrimitives";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactSection({
   selectedProject,
@@ -13,9 +17,47 @@ export default function ContactSection({
   selectedProject?: string;
   onSelectProject?: (project: string) => void;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
   const ongoingOptions = PROJECTS.filter((p) => p.status === "Ongoing").map(
     (p) => `${p.name}, ${p.area}`
   );
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      gsap.fromTo(
+        ".contact-left-parallax",
+        { y: 24 },
+        {
+          y: -20,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.85,
+          },
+        }
+      );
+      gsap.fromTo(
+        ".contact-form-parallax",
+        { y: 42 },
+        {
+          y: -28,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.85,
+          },
+        }
+      );
+    });
+    return () => mm.revert();
+  }, []);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -61,11 +103,11 @@ export default function ContactSection({
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-20 bg-surface py-20 lg:py-24">
+    <section ref={sectionRef} id="contact" className="relative scroll-mt-20 bg-surface py-20 lg:py-24">
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Contact Channels & Map */}
-          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+          <div className="contact-left-parallax flex flex-col justify-between gap-8 will-change-transform lg:col-span-5">
             <ScrollReveal>
               <span className="inline-flex items-center rounded-full border border-ink/10 bg-bg px-3.5 py-1 text-xs font-medium text-ink">
                 Enquiry &amp; Visit
@@ -129,7 +171,7 @@ export default function ContactSection({
           </div>
 
           {/* Right: Enquiry Form */}
-          <div className="lg:col-span-7">
+          <div className="contact-form-parallax will-change-transform lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               className="rounded-[2rem] border border-ink/10 bg-bg p-7 sm:p-10"

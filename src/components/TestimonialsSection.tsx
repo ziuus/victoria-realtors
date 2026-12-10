@@ -24,7 +24,7 @@ export default function TestimonialsSection() {
         rotateX: 16,
         y: 44,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.85,
         stagger: 0.1,
         ease: "power3.out",
         transformPerspective: 900,
@@ -34,6 +34,22 @@ export default function TestimonialsSection() {
           once: true,
         },
       });
+
+      gsap.fromTo(
+        ".testimonials-track-parallax",
+        { y: 26 },
+        {
+          y: -20,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.85,
+          },
+        }
+      );
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -78,7 +94,7 @@ export default function TestimonialsSection() {
         <ScrollReveal delay={0.1}>
         <div
           ref={emblaRef}
-          className="mt-10 cursor-grab overflow-hidden active:cursor-grabbing"
+          className="testimonials-track-parallax mt-10 cursor-grab overflow-hidden will-change-transform active:cursor-grabbing"
         >
           <div className="flex gap-6">
             {TESTIMONIALS.map((item) => (

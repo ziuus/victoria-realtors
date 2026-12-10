@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUp, ArrowUpRight, MessageCircle } from "lucide-react";
 import { CONTACT_INFO } from "@/data/victoria";
 
@@ -34,9 +35,11 @@ export default function Footer() {
         <div className="mt-14 grid gap-10 border-b border-white/12 pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
-              <img
+              <Image
                 src="/logo-icon.png"
                 alt="Victoria Realtors"
+                width={40}
+                height={40}
                 className="h-9 w-auto"
               />
               <div>

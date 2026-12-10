@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useEmblaCarousel from "embla-carousel-react";
@@ -69,6 +70,22 @@ export default function ProjectsSection({
             trigger: sectionRef.current,
             start: "top 75%",
             once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".projects-stage-parallax",
+        { y: 28 },
+        {
+          y: -22,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.85,
           },
         }
       );
@@ -182,6 +199,7 @@ export default function ProjectsSection({
         </div>
 
         {/* Embla Drag Carousel or Grid */}
+        <div className="projects-stage-parallax will-change-transform">
         {viewMode === "carousel" ? (
           <ScrollReveal delay={0.1}>
           <div ref={emblaRef} className="mt-10 cursor-grab overflow-hidden active:cursor-grabbing">
@@ -211,6 +229,7 @@ export default function ProjectsSection({
             ))}
           </div>
         )}
+        </div>
       </div>
 
       {/* Project Detail Modal */}
@@ -240,10 +259,12 @@ export default function ProjectsSection({
               </button>
 
               <div className="relative aspect-[16/9] bg-ink">
-                <img
+                <Image
                   src={activeProject.image}
                   alt={activeProject.name}
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 672px"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-6 flex items-center gap-2">
@@ -337,11 +358,12 @@ function ProjectCard({
       className="group flex h-full flex-col rounded-2xl bg-bg shadow-[0_8px_28px_rgba(20,20,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
     >
       <div className="project-curtain relative aspect-[4/3] overflow-hidden bg-ink">
-        <img
+        <Image
           src={project.image}
           alt={project.name}
-          loading="lazy"
-          className="h-full w-full origin-bottom scale-[1.12] object-cover transition duration-700 group-hover:scale-[1.17]"
+          fill
+          sizes="(max-width: 640px) 85vw, 370px"
+          className="origin-bottom scale-[1.12] object-cover transition duration-700 group-hover:scale-[1.17]"
         />
       </div>
 

@@ -32,20 +32,36 @@ export default function EmiCalculatorSection() {
       if (cockpitRef.current) {
         gsap.fromTo(
           cockpitRef.current,
-          { scale: 0.96, y: 36 },
+          { scale: 0.96, y: 40 },
           {
             scale: 1,
-            y: -24,
+            y: -26,
+            force3D: true,
             ease: "none",
             scrollTrigger: {
               trigger: cockpitRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: true,
+              scrub: 0.9,
             },
           }
         );
       }
+      gsap.fromTo(
+        ".emi-controls-parallax",
+        { y: 18 },
+        {
+          y: -16,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: cockpitRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.9,
+          },
+        }
+      );
     });
     return () => ctx.revert();
   }, []);
@@ -113,7 +129,7 @@ export default function EmiCalculatorSection() {
         <ScrollReveal delay={0.1}>
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-12">
           {/* Left: Clean Sliders */}
-          <div className="space-y-8 lg:col-span-6">
+          <div className="emi-controls-parallax space-y-8 will-change-transform lg:col-span-6">
             <div>
               <div className="mb-3 flex items-baseline justify-between">
                 <label htmlFor="price-range" className="text-sm font-semibold text-ink">
@@ -240,7 +256,7 @@ export default function EmiCalculatorSection() {
           {/* Right: GSAP Scroll-Expanded Summary Stage with Animated Ring + NumberFlow */}
           <div
             ref={cockpitRef}
-            className="rounded-[2rem] bg-ink p-8 text-white sm:p-10 lg:col-span-6"
+            className="rounded-[2rem] bg-ink p-8 text-white will-change-transform sm:p-10 lg:col-span-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-6">
               <div>

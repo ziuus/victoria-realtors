@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
@@ -13,22 +14,26 @@ gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 const JOURNEY_MEDIA = [
   {
     src: "/img/sarovaram.jpg",
-    shape: "rounded-t-full rounded-b-2xl aspect-[4/4.3] object-cover",
+    box: "aspect-[4/4.3] rounded-t-full rounded-b-2xl",
+    imgClass: "object-cover",
     align: "left" as const,
   },
   {
     src: "/img/3d-blueprint.jpg",
-    shape: "aspect-[4/3] object-contain mix-blend-multiply",
+    box: "aspect-[4/3]",
+    imgClass: "object-contain mix-blend-multiply",
     align: "right" as const,
   },
   {
     src: "/img/madhavam.jpg",
-    shape: "rounded-[2.25rem] aspect-[16/10] object-cover",
+    box: "aspect-[16/10] rounded-[2.25rem]",
+    imgClass: "object-cover",
     align: "left" as const,
   },
   {
     src: "/img/pranavam.jpg",
-    shape: "rounded-t-[2.5rem] rounded-b-2xl aspect-[16/10] object-cover",
+    box: "aspect-[16/10] rounded-t-[2.5rem] rounded-b-2xl",
+    imgClass: "object-cover",
     align: "right" as const,
   },
 ];
@@ -52,7 +57,7 @@ export default function JourneySection() {
               trigger: sectionRef.current,
               start: "top 65%",
               end: "bottom 80%",
-              scrub: true,
+              scrub: 1.0,
             },
           }
         );
@@ -62,15 +67,34 @@ export default function JourneySection() {
         gsap.utils.toArray<HTMLElement>(".journey-parallax-media").forEach((el, idx) => {
           gsap.fromTo(
             el,
-            { y: idx % 2 === 0 ? 34 : 46 },
+            { y: idx % 2 === 0 ? 40 : 52 },
             {
-              y: idx % 2 === 0 ? -34 : -46,
+              y: idx % 2 === 0 ? -40 : -52,
+              force3D: true,
               ease: "none",
               scrollTrigger: {
                 trigger: el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: true,
+                scrub: 0.9,
+              },
+            }
+          );
+        });
+
+        gsap.utils.toArray<HTMLElement>(".journey-parallax-img").forEach((img) => {
+          gsap.fromTo(
+            img,
+            { scale: 1.08 },
+            {
+              scale: 1,
+              force3D: true,
+              ease: "none",
+              scrollTrigger: {
+                trigger: img,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.9,
               },
             }
           );
@@ -79,15 +103,16 @@ export default function JourneySection() {
         gsap.utils.toArray<HTMLElement>(".journey-parallax-copy").forEach((el) => {
           gsap.fromTo(
             el,
-            { y: 18 },
+            { y: 20 },
             {
-              y: -18,
+              y: -20,
+              force3D: true,
               ease: "none",
               scrollTrigger: {
                 trigger: el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: true,
+                scrub: 0.9,
               },
             }
           );
@@ -174,22 +199,20 @@ export default function JourneySection() {
                     }`}
                   >
                     <div
-                      className={`mx-auto w-full ${
+                      className={`relative mx-auto w-full overflow-hidden ${media.box} ${
                         idx === 0
                           ? "max-w-[320px]"
                           : idx === 1
                           ? "max-w-[440px]"
-                          : "max-w-[480px]"
-                      }`}
+                          : "max-w-[480px] shadow-[0_24px_60px_rgba(20,20,20,0.08)]"
+                      } ${idx === 0 ? "shadow-[0_24px_60px_rgba(20,20,20,0.08)]" : ""}`}
                     >
-                      <img
+                      <Image
                         src={media.src}
                         alt={item.title}
-                        loading="lazy"
-                        decoding="async"
-                        className={`w-full origin-bottom shadow-[0_24px_60px_rgba(20,20,20,0.08)] ${media.shape} ${
-                          idx === 1 ? "shadow-none" : ""
-                        }`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 480px"
+                        className={`journey-parallax-img origin-bottom will-change-transform ${media.imgClass}`}
                       />
                     </div>
                   </div>

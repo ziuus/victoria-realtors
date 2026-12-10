@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
@@ -36,12 +37,13 @@ export default function HeroSection() {
             {
               scale: 1.13,
               borderRadius: "8px",
+              force3D: true,
               ease: "none",
               scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "top top",
                 end: "bottom top",
-                scrub: true,
+                scrub: 0.85,
               },
             }
           );
@@ -49,14 +51,15 @@ export default function HeroSection() {
 
         if (headerRef.current) {
           gsap.to(headerRef.current, {
-            y: -48,
-            opacity: 0.35,
+            y: -54,
+            opacity: 0.25,
+            force3D: true,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
               end: "70% top",
-              scrub: true,
+              scrub: 0.85,
             },
           });
         }
@@ -64,15 +67,17 @@ export default function HeroSection() {
 
       gsap.fromTo(
         ".hero-portal-img",
-        { scale: 1.04 },
+        { scale: 1.07, yPercent: -2 },
         {
           scale: 1,
+          yPercent: 3,
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.85,
           },
         }
       );
@@ -175,16 +180,23 @@ export default function HeroSection() {
             className="relative mx-auto h-[46vh] min-h-[340px] w-full max-w-[84rem] overflow-hidden rounded-[2rem] bg-ink shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:h-[52vh] lg:h-[58vh]"
           >
             <AnimatePresence mode="sync">
-              <motion.img
+              <motion.div
                 key={currentSlide.src}
-                src={currentSlide.src}
-                alt={currentSlide.alt}
                 initial={{ opacity: 0, scale: 1.02 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                className="hero-portal-img absolute inset-0 h-full w-full origin-bottom object-cover object-center"
-              />
+                transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={currentSlide.src}
+                  alt={currentSlide.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 1344px"
+                  className="hero-portal-img origin-bottom object-cover object-center will-change-transform"
+                />
+              </motion.div>
             </AnimatePresence>
 
             {/* Bottom-Left Architectural Corner Notch for Project Info */}

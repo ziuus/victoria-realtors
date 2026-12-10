@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Mail, Menu, Phone, X } from "lucide-react";
 import { CONTACT_INFO } from "@/data/victoria";
@@ -41,9 +42,12 @@ export default function Navbar() {
             aria-label="Victoria Realtors home"
             className="group flex items-center gap-3"
           >
-            <img
+            <Image
               src="/logo-icon.png"
               alt="Victoria Realtors"
+              width={44}
+              height={44}
+              priority
               className="h-9 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-10"
             />
             <span className="leading-none">
@@ -154,9 +158,11 @@ export default function Navbar() {
               <div>
                 <div className="flex items-center justify-between border-b border-ink/10 pb-5">
                   <div className="flex items-center gap-3">
-                    <img
+                    <Image
                       src="/logo-icon.png"
                       alt="Victoria Realtors"
+                      width={36}
+                      height={36}
                       className="h-8 w-auto"
                     />
                     <span className="font-head text-lg font-bold tracking-[0.12em]">

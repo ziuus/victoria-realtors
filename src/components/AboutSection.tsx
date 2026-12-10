@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import NumberFlow from "@number-flow/react";
@@ -38,31 +39,49 @@ export default function AboutSection() {
       if (statsRef.current) {
         gsap.fromTo(
           statsRef.current,
-          { y: 26 },
+          { y: 30 },
           {
-            y: -26,
+            y: -30,
+            force3D: true,
             ease: "none",
             scrollTrigger: {
               trigger: statsRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: true,
+              scrub: 0.9,
             },
           }
         );
       }
 
       gsap.fromTo(
+        ".about-heading-parallax",
+        { y: 20 },
+        {
+          y: -18,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "center top",
+            scrub: 0.85,
+          },
+        }
+      );
+
+      gsap.fromTo(
         ".about-reel-single",
         { xPercent: 0 },
         {
-          xPercent: -22,
+          xPercent: -24,
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: reelWrapRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.9,
           },
         }
       );
@@ -80,7 +99,7 @@ export default function AboutSection() {
       <ParticleField density={30000} />
 
       <div className="relative z-10 mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
-        <div className="grid items-end gap-8 lg:grid-cols-12">
+        <div className="about-heading-parallax grid items-end gap-8 will-change-transform lg:grid-cols-12">
           <ScrollReveal className="lg:col-span-8">
             <span className="inline-flex items-center rounded-full border border-ink/10 bg-bg px-3.5 py-1 text-xs font-medium text-ink">
               About Victoria
@@ -136,12 +155,12 @@ export default function AboutSection() {
               key={item.title}
               className="group relative aspect-[16/10] w-[250px] shrink-0 overflow-hidden rounded-2xl bg-ink sm:w-[340px]"
             >
-              <img
+              <Image
                 src={item.src}
                 alt={item.title}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full origin-bottom scale-[1.12] object-cover transition duration-500 group-hover:scale-[1.16]"
+                fill
+                sizes="(max-width: 640px) 250px, 340px"
+                className="origin-bottom scale-[1.12] object-cover transition duration-500 group-hover:scale-[1.16]"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 pt-8 pb-3.5 text-white">
                 <div className="text-xs font-bold">{item.title}</div>

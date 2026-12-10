@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "motion/react";
@@ -68,18 +69,37 @@ export default function WhySection() {
     mm.add("(min-width: 1024px)", () => {
       gsap.utils.toArray<HTMLElement>(".why-parallax-col").forEach((card, idx) => {
         const col = idx % 3;
-        const shift = col === 1 ? 34 : 14;
+        const shift = col === 1 ? 42 : col === 2 ? 24 : 16;
         gsap.fromTo(
           card,
           { y: shift },
           {
             y: -shift,
+            force3D: true,
             ease: "none",
             scrollTrigger: {
               trigger: gridRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: true,
+              scrub: 0.9,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>(".why-3d-prop").forEach((prop) => {
+        gsap.fromTo(
+          prop,
+          { y: 16 },
+          {
+            y: -16,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: prop,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.75,
             },
           }
         );
@@ -158,11 +178,13 @@ export default function WhySection() {
               </div>
 
               {/* Studio 3D Render Anchored Bottom-Right (mix-blend-multiply removes studio white seamlessly) */}
-              <img
+              <Image
                 src={card.image}
                 alt={card.title}
-                loading="lazy"
-                className="pointer-events-none absolute right-2 bottom-2 h-40 w-40 object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105 sm:h-44 sm:w-44"
+                width={176}
+                height={176}
+                sizes="176px"
+                className="why-3d-prop pointer-events-none absolute right-2 bottom-2 h-40 w-40 object-contain mix-blend-multiply transition-transform duration-500 will-change-transform group-hover:scale-105 sm:h-44 sm:w-44"
               />
             </motion.a>
           ))}

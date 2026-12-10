@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
@@ -34,18 +35,38 @@ export default function BlogsSection() {
 
       gsap.fromTo(
         gridRef.current,
-        { y: 28 },
+        { y: 30 },
         {
-          y: -22,
+          y: -24,
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: gridRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.85,
           },
         }
       );
+
+      gsap.utils.toArray<HTMLElement>(".blog-parallax-card").forEach((card, idx) => {
+        const shift = idx === 1 ? 26 : 10;
+        gsap.fromTo(
+          card,
+          { y: shift },
+          {
+            y: -shift,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.85,
+            },
+          }
+        );
+      });
     }, gridRef);
     return () => ctx.revert();
   }, []);
@@ -79,14 +100,15 @@ export default function BlogsSection() {
                   setReaderPost(post);
                 }
               }}
-              className="group flex flex-col rounded-2xl bg-surface shadow-[0_8px_28px_rgba(20,20,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
+              className="blog-parallax-card group flex flex-col rounded-2xl bg-surface shadow-[0_8px_28px_rgba(20,20,20,0.04)] will-change-transform transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
             >
-              <div className="blog-curtain aspect-[16/10] overflow-hidden bg-ink">
-                <img
+              <div className="blog-curtain relative aspect-[16/10] overflow-hidden bg-ink">
+                <Image
                   src={post.image}
                   alt={post.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 420px"
+                  className="object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
 
@@ -136,11 +158,15 @@ export default function BlogsSection() {
                 <X className="h-5 w-5" />
               </button>
 
-              <img
-                src={readerPost.image}
-                alt={readerPost.title}
-                className="aspect-[16/9] w-full object-cover"
-              />
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-ink">
+                <Image
+                  src={readerPost.image}
+                  alt={readerPost.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 672px"
+                  className="object-cover"
+                />
+              </div>
 
               <div className="p-6 sm:p-8">
                 <div className="flex items-center gap-3 font-mono-num text-xs text-muted">
