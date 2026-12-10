@@ -176,12 +176,7 @@ export default function ContactSection({
               </span>
               <h2 className="mt-4 font-display text-3xl font-bold leading-[1.04] tracking-tight text-ink sm:text-5xl">
                 Let&apos;s find{" "}
-                <span
-                  style={{ fontFamily: "var(--font-editorial)" }}
-                  className="text-[1.08em] font-normal italic text-brand"
-                >
-                  your villa.
-                </span>
+                <span className="text-brand">your villa.</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
                 Arrange a site visit or NRI video walkthrough with our team.

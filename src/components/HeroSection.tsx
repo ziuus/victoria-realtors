@@ -149,11 +149,7 @@ export default function HeroSection() {
       id="top"
       className="relative overflow-hidden bg-bg pt-22 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-24 lg:pb-6"
     >
-      {/* Soft Architectural Arc + Unobstructed Wireframe Sketch on Right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -right-24 z-0 hidden h-[520px] w-[520px] rounded-full border border-ink/[0.06] bg-white/40 lg:block xl:-right-12 xl:h-[580px] xl:w-[580px]"
-      />
+      {/* Unobstructed Architectural Wireframe Sketch on Right */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0, y: 16 }}
@@ -198,13 +194,10 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <h1
-            style={{ fontFamily: "var(--font-editorial)" }}
-            className="text-[2.85rem] font-normal leading-[0.95] tracking-tight text-ink sm:text-[4rem] lg:text-[4.65rem]"
-          >
+          <h1 className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[4.15rem]">
             <WordSlideReveal text="Thoughtful Villas," className="block" />
             <span className="block">
-              <span className="italic text-brand">
+              <span className="text-brand">
                 <WordSlideReveal text="Rooted in " delay={0.14} />
               </span>
               <WordSlideReveal text="Kerala." delay={0.26} />

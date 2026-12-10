@@ -80,12 +80,7 @@ export default function Footer() {
             </div>
             <h2 className="mt-4 font-display text-3xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl">
               Ready to walk{" "}
-              <span
-                style={{ fontFamily: "var(--font-editorial)" }}
-                className="text-[1.08em] font-normal italic text-brand"
-              >
-                your future plot?
-              </span>
+              <span className="text-brand">your future plot?</span>
             </h2>
           </div>
 
