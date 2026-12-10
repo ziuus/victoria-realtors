@@ -9,6 +9,15 @@ import { CONTACT_INFO } from "@/data/victoria";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const FOOTER_LINKS = [
+  { label: "About", href: "#about" },
+  { label: "Why Us", href: "#why" },
+  { label: "Journey", href: "#process" },
+  { label: "Projects", href: "#projects" },
+  { label: "EMI Calculator", href: "#emi" },
+  { label: "Journal", href: "#blogs" },
+];
+
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
 
@@ -16,16 +25,32 @@ export default function Footer() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".footer-cta-parallax",
-        { y: 54, scale: 0.95 },
+        { y: 36 },
         {
           y: 0,
-          scale: 1,
           force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: footerRef.current,
             start: "top bottom",
-            end: "top 60%",
+            end: "top 55%",
+            scrub: 1.1,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".footer-wordmark-parallax",
+        { y: 42, opacity: 0.25 },
+        {
+          y: 0,
+          opacity: 1,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 85%",
+            end: "bottom bottom",
             scrub: 1.1,
           },
         }
@@ -39,30 +64,52 @@ export default function Footer() {
   };
 
   return (
-    <footer ref={footerRef} className="relative overflow-x-clip bg-ink pt-16 pb-10 text-white">
+    <footer
+      ref={footerRef}
+      className="relative overflow-x-clip rounded-t-[2.5rem] bg-ink pt-16 pb-8 text-white sm:pt-20"
+    >
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
-        {/* Top Banner CTA */}
-        <div className="footer-cta-parallax flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-white/12 bg-white/[0.04] p-7 will-change-transform sm:flex-row sm:items-center sm:p-10">
+        {/* Top Editorial CTA Row */}
+        <div className="footer-cta-parallax flex flex-col justify-between gap-8 border-b border-white/10 pb-12 will-change-transform lg:flex-row lg:items-end">
           <div>
-            <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.22em] text-brand">
-              Ready to find your villa?
-            </span>
-            <h2 className="mt-2 font-head text-2xl font-bold text-white sm:text-4xl">
-              Building trust, brick by brick.
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-brand" />
+              <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
+                Start Your Chapter
+              </span>
+            </div>
+            <h2 className="mt-4 font-display text-3xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl">
+              Ready to walk{" "}
+              <span
+                style={{ fontFamily: "var(--font-editorial)" }}
+                className="text-[1.08em] font-normal italic text-brand"
+              >
+                your future plot?
+              </span>
             </h2>
           </div>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2.5 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
-          >
-            Get a free callback
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(228,18,43,0.3)] transition hover:bg-brand-dark"
+            >
+              Book a Site Visit
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href={CONTACT_INFO.phoneHref}
+              className="inline-flex items-center rounded-full border border-white/15 px-6 py-3.5 font-mono-num text-xs font-semibold text-white/85 transition hover:border-white/40 hover:text-white"
+            >
+              {CONTACT_INFO.phoneDisplay}
+            </a>
+          </div>
         </div>
 
-        {/* Links Grid */}
-        <div className="mt-14 grid gap-10 border-b border-white/12 pb-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+        {/* Clean 3-Column Architectural Index */}
+        <div className="mt-12 grid gap-10 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <Image
                 src="/logo-icon.png"
@@ -75,107 +122,84 @@ export default function Footer() {
                 <div className="font-head text-lg font-bold tracking-[0.14em]">
                   VICTORIA
                 </div>
-                <div className="text-[9px] tracking-[0.45em] text-white/60">
+                <div className="text-[9px] tracking-[0.45em] text-white/55">
                   REALTORS
                 </div>
               </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/65">
-              Kerala&apos;s largest gated community villa developer across
-              Palakkad, Thrissur, and Ottapalam.
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+              Clear-title gated villa communities across Palakkad, Thrissur, and
+              Ottapalam since 2005.
             </p>
           </div>
 
-          <div>
-            <h3 className="font-mono-num text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-              Explore
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              <li>
-                <a href="#about" className="hover:text-brand">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#why" className="hover:text-brand">
-                  Why Us
-                </a>
-              </li>
-              <li>
-                <a href="#process" className="hover:text-brand">
-                  Your Journey
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="hover:text-brand">
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a href="#emi" className="hover:text-brand">
-                  EMI Calculator
-                </a>
-              </li>
+          {/* Navigation Column */}
+          <div className="lg:col-span-4">
+            <div className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+              Navigation
+            </div>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-white/80">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="transition-colors hover:text-brand"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h3 className="font-mono-num text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-              Contact
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              <li>
-                <a href={CONTACT_INFO.phoneHref} className="hover:text-brand">
-                  {CONTACT_INFO.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="hover:text-brand"
-                >
-                  {CONTACT_INFO.email}
-                </a>
-              </li>
-              <li className="text-xs leading-relaxed text-white/60">
-                {CONTACT_INFO.address}
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-mono-num text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-              Follow
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              <li>
-                <a
-                  href={CONTACT_INFO.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-brand"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a href="#blogs" className="hover:text-brand">
-                  Stories &amp; Guides
-                </a>
-              </li>
-            </ul>
+          {/* Office & Social Column */}
+          <div className="lg:col-span-4">
+            <div className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+              Head Office
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-white/75">
+              {CONTACT_INFO.address}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-semibold text-white/75">
+              <a
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="transition-colors hover:text-brand"
+              >
+                {CONTACT_INFO.email}
+              </a>
+              <span className="text-white/25">·</span>
+              <a
+                href={CONTACT_INFO.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 transition-colors hover:text-brand"
+              >
+                Instagram
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-white/55">
+        {/* Architectural Display Wordmark */}
+        <div
+          aria-hidden="true"
+          className="footer-wordmark-parallax mt-12 select-none overflow-hidden text-center will-change-transform"
+        >
+          <span className="block font-head text-[15vw] font-bold leading-[0.82] tracking-[-0.04em] text-white/[0.045] sm:text-[13vw] lg:text-[11.5rem]">
+            VICTORIA
+          </span>
+        </div>
+
+        {/* Bottom Copyright Bar */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 pr-16 text-xs text-white/50 sm:pr-20">
           <p>
             © 2026 Victoria Realtors, a unit of Dharmic Living Pvt. Limited.
           </p>
           <button
             type="button"
             onClick={scrollTop}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/80 transition hover:border-brand hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/80 transition hover:border-brand hover:text-white"
           >
             Back to top
             <ArrowUp className="h-3.5 w-3.5" />
