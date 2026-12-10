@@ -202,12 +202,12 @@ export default function HeroSection() {
             style={{ fontFamily: "var(--font-editorial)" }}
             className="text-[2.85rem] font-normal leading-[0.95] tracking-tight text-ink sm:text-[4rem] lg:text-[4.65rem]"
           >
-            <WordSlideReveal text="Kerala's Largest" className="block" />
+            <WordSlideReveal text="Thoughtful Villas," className="block" />
             <span className="block">
               <span className="italic text-brand">
-                <WordSlideReveal text="Gated Community " delay={0.14} />
+                <WordSlideReveal text="Rooted in " delay={0.14} />
               </span>
-              <WordSlideReveal text="Villas." delay={0.26} />
+              <WordSlideReveal text="Kerala." delay={0.26} />
             </span>
           </h1>
 

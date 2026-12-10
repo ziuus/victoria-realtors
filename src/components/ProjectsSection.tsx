@@ -153,8 +153,8 @@ export default function ProjectsSection({
               Our Communities
             </span>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
-              Real homes.{" "}
-              <span className="text-brand">Happy families.</span>
+              Signature gated{" "}
+              <span className="text-brand">villa communities.</span>
             </h2>
           </div>
 

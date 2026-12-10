@@ -145,8 +145,8 @@ export default function JourneySection() {
               Our Journey
             </span>
             <h2 className="mt-4 font-display text-3xl font-bold leading-[1.03] text-ink sm:text-5xl lg:text-[3.5rem]">
-              From a dream{" "}
-              <span className="text-brand">to a home.</span>
+              How your villa{" "}
+              <span className="text-brand">takes shape.</span>
             </h2>
           </div>
 

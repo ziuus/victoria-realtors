@@ -122,8 +122,8 @@ export default function WhySection() {
               Why Victoria
             </span>
             <h2 className="mt-4 font-display text-3xl font-bold leading-[1.05] text-ink sm:text-5xl">
-              Everything your villa needs,{" "}
-              <span className="text-brand">under one roof.</span>
+              Crafted from soil test{" "}
+              <span className="text-brand">to front-door keys.</span>
             </h2>
           </div>
 
