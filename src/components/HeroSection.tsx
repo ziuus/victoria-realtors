@@ -12,6 +12,82 @@ import { WordSlideReveal } from "@/components/ui/MotionPrimitives";
 const LOCATIONS = ["Palakkad", "Thrissur", "Ottapalam", "Irinjalakuda"];
 const VILLA_TYPES = ["3 BHK Villa", "4 BHK Villa", "Premium Villa", "Not sure yet"];
 
+interface VillaFrameSpec {
+  clipPath: string;
+  outlinePath: string;
+  ridgePoints: string;
+  bayLines: [number, number, number, number][];
+}
+
+// 5 custom 10-vertex architectural polygons matching each real Victoria villa/gate photo
+const VILLA_FRAMES: VillaFrameSpec[] = [
+  // 01: Victoria Pranavam — Modern cantilevered flat terrace
+  {
+    clipPath:
+      "polygon(1% 14%, 24% 14%, 24% 5%, 50% 4%, 76% 4%, 76% 8%, 99% 8%, 98% 99%, 2% 99%, 2% 16%)",
+    outlinePath:
+      "M 10 70 L 240 70 L 240 25 L 500 20 L 760 20 L 760 40 L 990 40 L 980 495 L 20 495 L 20 80 Z",
+    ridgePoints: "240,25 500,20 760,20",
+    bayLines: [
+      [240, 25, 240, 495],
+      [760, 20, 760, 495],
+      [10, 80, 240, 80],
+    ],
+  },
+  // 02: Victoria Madhavam — Left terrace + center pergola + right pitched gable
+  {
+    clipPath:
+      "polygon(1% 11%, 44% 11%, 46% 4%, 79% 1.5%, 98% 12%, 98% 13%, 99% 13%, 98% 99%, 2% 99%, 2% 13%)",
+    outlinePath:
+      "M 10 55 L 440 55 L 460 20 L 790 8 L 980 60 L 980 65 L 990 65 L 980 495 L 20 495 L 20 65 Z",
+    ridgePoints: "460,20 790,8 980,60",
+    bayLines: [
+      [440, 55, 440, 495],
+      [620, 35, 620, 495],
+      [10, 65, 440, 65],
+    ],
+  },
+  // 03: Victoria Samrruddhi — Sweeping corner-apex pitched roof
+  {
+    clipPath:
+      "polygon(1% 15%, 22% 10%, 35% 6%, 49% 1.5%, 76% 8%, 92% 12%, 99% 12%, 98% 99%, 2% 99%, 2% 17%)",
+    outlinePath:
+      "M 10 75 L 220 50 L 350 30 L 490 8 L 760 40 L 920 60 L 990 60 L 980 495 L 20 495 L 20 85 Z",
+    ridgePoints: "10,75 490,8 920,60",
+    bayLines: [
+      [490, 8, 490, 495],
+      [760, 40, 760, 495],
+      [220, 50, 220, 495],
+    ],
+  },
+  // 04: Victoria Himam — Twin-wing courtyard + pitched right peak
+  {
+    clipPath:
+      "polygon(1% 12%, 42% 6%, 52% 2%, 62% 6%, 79% 1.5%, 97% 11%, 99% 11%, 98% 99%, 2% 99%, 2% 14%)",
+    outlinePath:
+      "M 10 60 L 420 30 L 520 10 L 620 30 L 790 8 L 970 55 L 990 55 L 980 495 L 20 495 L 20 70 Z",
+    ridgePoints: "420,30 520,10 620,30 790,8 970,55",
+    bayLines: [
+      [420, 30, 420, 495],
+      [620, 30, 620, 495],
+      [10, 70, 420, 70],
+    ],
+  },
+  // 05: Victoria Sarovaram — Grand twin-pylon community archway
+  {
+    clipPath:
+      "polygon(1% 13%, 18% 13%, 20% 2%, 33% 6%, 47% 2%, 49% 12%, 99% 12%, 98% 99%, 2% 99%, 2% 15%)",
+    outlinePath:
+      "M 10 65 L 180 65 L 200 10 L 330 30 L 470 10 L 490 60 L 990 60 L 980 495 L 20 495 L 20 75 Z",
+    ridgePoints: "200,10 330,30 470,10",
+    bayLines: [
+      [200, 10, 200, 495],
+      [470, 10, 470, 495],
+      [490, 60, 990, 60],
+    ],
+  },
+];
+
 gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection() {
@@ -42,10 +118,10 @@ export default function HeroSection() {
 
       tl.fromTo(
         portalRef.current,
-        { scale: 0.98, y: 0 },
+        { scale: 0.985, y: 0 },
         {
-          scale: 1.015,
-          y: -16,
+          scale: 1.02,
+          y: -18,
           duration: 1,
           ease: "power2.inOut",
         },
@@ -93,42 +169,18 @@ export default function HeroSection() {
   };
 
   const currentSlide = HERO_SLIDES[slideIdx];
+  const currentFrame = VILLA_FRAMES[slideIdx];
 
   return (
     <section
       ref={sectionRef}
       id="top"
-      className="relative overflow-hidden bg-bg pt-22 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-20 lg:pb-8"
+      className="relative overflow-hidden bg-bg pt-20 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-18 lg:pb-4"
     >
-      {/* High-Visibility Architectural Villa ClipPath (1000x500 -> leaves 92%+ photo uncropped) */}
-      <svg width="0" height="0" className="absolute" aria-hidden="true">
-        <defs>
-          <clipPath id="luxury-villa-frame" clipPathUnits="objectBoundingBox">
-            <path d="
-              M 0.010 0.140
-              L 0.215 0.140
-              L 0.215 0.112
-              L 0.195 0.112
-              L 0.470 0.016
-              L 0.735 0.112
-              L 0.735 0.072
-              L 0.990 0.072
-              L 0.990 0.104
-              L 0.972 0.104
-              L 0.972 0.990
-              L 0.028 0.990
-              L 0.028 0.172
-              L 0.010 0.172
-              Z
-            " />
-          </clipPath>
-        </defs>
-      </svg>
-
-      <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-14">
-        {/* Calm, Clutter-Free Hero Heading */}
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="font-display text-4xl font-bold leading-[1.03] text-ink sm:text-6xl lg:text-[4.25rem]">
+      <div className="mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">
+        {/* Floating Header Lockup — sits crisply above the rising Villa Frame */}
+        <div className="relative z-20 mx-auto max-w-4xl text-center">
+          <h1 className="font-display text-4xl font-bold leading-[1.02] text-ink sm:text-6xl lg:text-[4.15rem]">
             <WordSlideReveal text="Kerala's Largest" className="block" />
             <span className="block">
               <span className="text-brand">
@@ -142,7 +194,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base"
+            className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-base"
           >
             Over 20 years and 1,000+ families across Palakkad, Ottapalam, and
             Thrissur.
@@ -152,7 +204,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.38 }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-3.5"
+            className="mt-5 flex flex-wrap items-center justify-center gap-3.5"
           >
             <a
               href="#projects"
@@ -165,27 +217,27 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-7 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-ink hover:text-white"
+              className="inline-flex items-center rounded-full border border-ink/15 bg-surface/90 px-7 py-3 text-sm font-semibold text-ink shadow-sm backdrop-blur-sm transition hover:border-ink hover:bg-ink hover:text-white"
             >
               Request Quote
             </button>
           </motion.div>
         </div>
 
-        {/* Clean Architectural Villa Silhouette Photo Frame (16:9 full house visibility) */}
+        {/* Dynamic Per-Slide Villa Frame tucked gently under the hero CTAs for a larger stage */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-5"
+          className="relative z-10 mt-2 sm:-mt-3 lg:-mt-6"
         >
           <div
             ref={portalRef}
-            className="relative mx-auto max-w-[60rem] drop-shadow-[0_28px_60px_rgba(20,20,20,0.16)]"
+            className="relative mx-auto max-w-[74rem] drop-shadow-[0_32px_64px_rgba(20,20,20,0.16)]"
           >
             <div
-              style={{ clipPath: "url(#luxury-villa-frame)" }}
-              className="relative aspect-[16/8.6] w-full overflow-hidden bg-ink"
+              style={{ clipPath: currentFrame.clipPath }}
+              className="relative aspect-[16/7.5] w-full overflow-hidden bg-ink transition-[clip-path] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[58vh] lg:aspect-auto"
             >
               <AnimatePresence mode="sync">
                 <motion.img
@@ -195,114 +247,58 @@ export default function HeroSection() {
                   initial={{ opacity: 0, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
                   className="hero-portal-img absolute inset-0 h-full w-full origin-bottom object-cover object-center"
                 />
               </AnimatePresence>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-              {/* Precision Architectural Villa Structural Framing & Detailing Overlay */}
+              {/* Dynamic Per-Villa Architectural Vector Detailing Overlay */}
               <svg
                 viewBox="0 0 1000 500"
                 preserveAspectRatio="none"
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-10 h-full w-full"
               >
-                {/* Crisp Outer Architectural Wall/Roof Molding */}
                 <path
-                  d="M 10 70 L 215 70 L 215 56 L 195 56 L 470 8 L 735 56 L 735 36 L 990 36 L 990 52 L 972 52 L 972 495 L 28 495 L 28 86 L 10 86 Z"
+                  d={currentFrame.outlinePath}
                   fill="none"
-                  stroke="rgba(255,255,255,0.9)"
+                  stroke="rgba(255,255,255,0.88)"
                   strokeWidth="4"
                   vectorEffect="non-scaling-stroke"
+                  className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
 
-                {/* Crimson Architectural Gable Ridge Accent */}
                 <polyline
-                  points="195,56 470,8 735,56"
+                  points={currentFrame.ridgePoints}
                   fill="none"
                   stroke="#e4122b"
                   strokeWidth="4.5"
                   strokeLinecap="square"
                   strokeLinejoin="miter"
                   vectorEffect="non-scaling-stroke"
+                  className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
 
-                {/* Left Wing Roof Overhang Fascia Line & Corner Bay Pillar */}
-                <line
-                  x1="10"
-                  y1="86"
-                  x2="215"
-                  y2="86"
-                  stroke="rgba(255,255,255,0.85)"
-                  strokeWidth="2.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <line
-                  x1="44"
-                  y1="86"
-                  x2="44"
-                  y2="495"
-                  stroke="rgba(255,255,255,0.22)"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
+                {currentFrame.bayLines.map(([x1, y1, x2, y2], bIdx) => (
+                  <line
+                    key={bIdx}
+                    x1={x1}
+                    y1={y1}
+                    x2={x2}
+                    y2={y2}
+                    stroke="rgba(255,255,255,0.24)"
+                    strokeWidth="1.5"
+                    vectorEffect="non-scaling-stroke"
+                    className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  />
+                ))}
 
-                {/* Central Bay Architectural Framing Mullions */}
                 <line
-                  x1="215"
-                  y1="56"
-                  x2="735"
-                  y2="56"
-                  stroke="rgba(255,255,255,0.28)"
-                  strokeWidth="1.2"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <line
-                  x1="215"
-                  y1="56"
-                  x2="215"
-                  y2="495"
-                  stroke="rgba(255,255,255,0.22)"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <line
-                  x1="735"
-                  y1="36"
-                  x2="735"
-                  y2="495"
-                  stroke="rgba(255,255,255,0.28)"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-
-                {/* Right Cantilevered Terrace Soffit & Subtle Louver Ticks */}
-                <line
-                  x1="735"
-                  y1="52"
-                  x2="990"
-                  y2="52"
-                  stroke="rgba(255,255,255,0.88)"
-                  strokeWidth="2.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <line
-                  x1="956"
-                  y1="52"
-                  x2="956"
-                  y2="495"
-                  stroke="rgba(255,255,255,0.22)"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-
-                {/* Delicate Crimson Plinth Accent at Ground Level */}
-                <line
-                  x1="28"
+                  x1="20"
                   y1="494"
-                  x2="215"
+                  x2="240"
                   y2="494"
                   stroke="#e4122b"
                   strokeWidth="4"
@@ -310,12 +306,12 @@ export default function HeroSection() {
                 />
               </svg>
 
-              <div className="absolute right-[5%] bottom-5 left-[5%] z-20 flex flex-wrap items-end justify-between gap-4 sm:bottom-7">
+              <div className="absolute right-[4.5%] bottom-5 left-[4.5%] z-20 flex flex-wrap items-end justify-between gap-4 sm:bottom-7">
                 <div className="text-white">
-                  <div className="font-display text-lg font-bold sm:text-xl">
+                  <div className="font-display text-lg font-bold sm:text-2xl">
                     {currentSlide.project}
                   </div>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-white/75">
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-white/80 sm:text-sm">
                     <MapPin className="h-3.5 w-3.5 text-brand" />
                     {currentSlide.location}
                   </div>
