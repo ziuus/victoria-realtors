@@ -31,6 +31,21 @@ export default function BlogsSection() {
           },
         }
       );
+
+      gsap.fromTo(
+        gridRef.current,
+        { y: 28 },
+        {
+          y: -22,
+          ease: "none",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
     }, gridRef);
     return () => ctx.revert();
   }, []);

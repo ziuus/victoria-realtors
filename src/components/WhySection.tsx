@@ -1,8 +1,13 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/MotionPrimitives";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ARCHITECTURAL_CARDS = [
   {
@@ -56,6 +61,33 @@ const ARCHITECTURAL_CARDS = [
 ];
 
 export default function WhySection() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      gsap.utils.toArray<HTMLElement>(".why-parallax-col").forEach((card, idx) => {
+        const col = idx % 3;
+        const shift = col === 1 ? 34 : 14;
+        gsap.fromTo(
+          card,
+          { y: shift },
+          {
+            y: -shift,
+            ease: "none",
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
       id="why"
@@ -79,7 +111,7 @@ export default function WhySection() {
           </p>
         </ScrollReveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef} className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ARCHITECTURAL_CARDS.map((card, idx) => (
             <motion.a
               key={card.title}
@@ -88,7 +120,7 @@ export default function WhySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.55, delay: idx * 0.05 }}
-              className={`group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[1.75rem] p-7 transition-all duration-300 hover:-translate-y-1.5 sm:p-8 ${
+              className={`why-parallax-col group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[1.75rem] p-7 will-change-transform transition-shadow duration-300 sm:p-8 ${
                 card.featured
                   ? "bg-tint/60 text-ink ring-1 ring-brand/20 shadow-[0_18px_46px_rgba(228,18,43,0.08)]"
                   : "bg-surface text-ink shadow-[0_14px_40px_rgba(20,20,20,0.05)] hover:shadow-[0_24px_54px_rgba(20,20,20,0.09)]"

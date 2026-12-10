@@ -32,16 +32,16 @@ export default function EmiCalculatorSection() {
       if (cockpitRef.current) {
         gsap.fromTo(
           cockpitRef.current,
-          { scale: 0.92, y: 36 },
+          { scale: 0.96, y: 36 },
           {
             scale: 1,
-            y: 0,
-            ease: "power2.out",
+            y: -24,
+            ease: "none",
             scrollTrigger: {
               trigger: cockpitRef.current,
-              start: "top 88%",
-              end: "top 45%",
-              scrub: 0.8,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
             },
           }
         );

@@ -35,6 +35,23 @@ export default function AboutSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      if (statsRef.current) {
+        gsap.fromTo(
+          statsRef.current,
+          { y: 26 },
+          {
+            y: -26,
+            ease: "none",
+            scrollTrigger: {
+              trigger: statsRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+
       gsap.fromTo(
         ".about-reel-single",
         { xPercent: 0 },

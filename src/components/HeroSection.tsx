@@ -16,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [slideIdx, setSlideIdx] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -24,23 +25,57 @@ export default function HeroSection() {
   const [phone, setPhone] = useState("");
 
   useEffect(() => {
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
-      if (stageRef.current) {
-        gsap.fromTo(
-          ".hero-portal-img",
-          { scale: 1 },
-          {
-            scale: 1.05,
+      mm.add("(min-width: 1024px)", () => {
+        if (stageRef.current) {
+          gsap.fromTo(
+            stageRef.current,
+            { scale: 1, borderRadius: "32px" },
+            {
+              scale: 1.13,
+              borderRadius: "8px",
+              ease: "none",
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        }
+
+        if (headerRef.current) {
+          gsap.to(headerRef.current, {
+            y: -48,
+            opacity: 0.35,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "bottom top",
+              end: "70% top",
               scrub: true,
             },
-          }
-        );
-      }
+          });
+        }
+      });
+
+      gsap.fromTo(
+        ".hero-portal-img",
+        { scale: 1.04 },
+        {
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
     }, sectionRef);
 
     const timer = setInterval(() => {
@@ -48,6 +83,7 @@ export default function HeroSection() {
     }, 5500);
 
     return () => {
+      mm.revert();
       ctx.revert();
       clearInterval(timer);
     };
@@ -79,7 +115,10 @@ export default function HeroSection() {
     >
       <div className="mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">
         {/* Compact Centered Header Lockup */}
-        <div className="relative z-20 mx-auto max-w-4xl text-center">
+        <div
+          ref={headerRef}
+          className="relative z-20 mx-auto max-w-4xl text-center will-change-transform"
+        >
           <h1 className="font-display text-4xl font-bold leading-[1.02] text-ink sm:text-5xl lg:text-[3.85rem]">
             <WordSlideReveal text="Kerala's Largest" className="block" />
             <span className="block">
