@@ -169,8 +169,9 @@ export default function AboutSection() {
                   src={item.src}
                   alt={item.title}
                   fill
+                  quality={95}
                   sizes="(max-width: 1024px) 78vw, 560px"
-                  className={`object-cover transition-transform duration-700 ${
+                  className={`dslr-grade object-cover transition-transform duration-700 ${
                     isActive ? "scale-[1.03]" : "scale-[1.12] opacity-85 group-hover:opacity-100"
                   }`}
                 />

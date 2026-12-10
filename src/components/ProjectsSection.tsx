@@ -300,8 +300,9 @@ export default function ProjectsSection({
                   src={activeProject.image}
                   alt={activeProject.name}
                   fill
+                  quality={95}
                   sizes="(max-width: 768px) 100vw, 672px"
-                  className="object-cover"
+                  className="dslr-grade object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-6 flex items-center gap-2">
@@ -399,8 +400,13 @@ function ProjectCard({
           src={project.image}
           alt={project.name}
           fill
+          quality={95}
           sizes="(max-width: 640px) 85vw, 370px"
-          className="project-img-parallax origin-bottom scale-[1.16] object-cover will-change-transform"
+          className="project-img-parallax dslr-grade origin-bottom scale-[1.16] object-cover will-change-transform"
+        />
+        <div
+          aria-hidden="true"
+          className="dslr-lens-vignette pointer-events-none absolute inset-0"
         />
       </div>
 

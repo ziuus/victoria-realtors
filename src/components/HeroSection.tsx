@@ -275,11 +275,16 @@ export default function HeroSection() {
                   alt={currentSlide.alt}
                   fill
                   priority
+                  quality={95}
                   sizes="(max-width: 1024px) 100vw, 1344px"
-                  className="hero-portal-img origin-bottom object-cover object-center will-change-transform"
+                  className="hero-portal-img dslr-grade origin-bottom object-cover object-center will-change-transform"
                 />
               </motion.div>
             </AnimatePresence>
+            <div
+              aria-hidden="true"
+              className="dslr-lens-vignette pointer-events-none absolute inset-0 z-10 rounded-[inherit]"
+            />
 
             {/* Bottom-Left Architectural Corner Notch for Project Info */}
             <div className="absolute bottom-0 left-0 z-20 max-w-[62%] rounded-tr-2xl bg-bg pt-2.5 pr-4 pb-2 pl-3 sm:max-w-none sm:rounded-tr-[1.75rem] sm:pt-4 sm:pr-8 sm:pb-3 sm:pl-5">

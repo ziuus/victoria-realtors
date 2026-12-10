@@ -211,8 +211,11 @@ export default function JourneySection() {
                         src={media.src}
                         alt={item.title}
                         fill
+                        quality={95}
                         sizes="(max-width: 768px) 100vw, 480px"
-                        className={`journey-parallax-img origin-bottom will-change-transform ${media.imgClass}`}
+                        className={`journey-parallax-img origin-bottom will-change-transform ${
+                          idx === 1 ? "" : "dslr-grade"
+                        } ${media.imgClass}`}
                       />
                     </div>
                   </div>

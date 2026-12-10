@@ -125,8 +125,13 @@ export default function BlogsSection() {
                   src={post.image}
                   alt={post.title}
                   fill
+                  quality={95}
                   sizes="(max-width: 768px) 100vw, 420px"
-                  className="blog-img-parallax scale-[1.14] object-cover will-change-transform"
+                  className="blog-img-parallax dslr-grade scale-[1.14] object-cover will-change-transform"
+                />
+                <div
+                  aria-hidden="true"
+                  className="dslr-lens-vignette pointer-events-none absolute inset-0"
                 />
               </div>
 
@@ -181,8 +186,9 @@ export default function BlogsSection() {
                   src={readerPost.image}
                   alt={readerPost.title}
                   fill
+                  quality={95}
                   sizes="(max-width: 768px) 100vw, 672px"
-                  className="object-cover"
+                  className="dslr-grade object-cover"
                 />
               </div>
 
