@@ -45,7 +45,7 @@ export default function AboutSection() {
             trigger: reelWrapRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: true,
           },
         }
       );
@@ -113,17 +113,18 @@ export default function AboutSection() {
         ref={reelWrapRef}
         className="relative z-10 mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
       >
-        <div className="about-reel-single flex w-max gap-5">
-          {[...CLEAN_REEL, ...CLEAN_REEL].map((item, idx) => (
+        <div className="about-reel-single flex w-max gap-4 will-change-transform sm:gap-5">
+          {CLEAN_REEL.map((item) => (
             <div
-              key={`${item.title}-${idx}`}
-              className="group relative aspect-[16/10] w-[270px] shrink-0 overflow-hidden rounded-2xl bg-ink sm:w-[340px]"
+              key={item.title}
+              className="group relative aspect-[16/10] w-[250px] shrink-0 overflow-hidden rounded-2xl bg-ink sm:w-[340px]"
             >
               <img
                 src={item.src}
                 alt={item.title}
                 loading="lazy"
-                className="h-full w-full origin-bottom scale-[1.12] object-cover transition duration-700 group-hover:scale-[1.17]"
+                decoding="async"
+                className="h-full w-full origin-bottom scale-[1.12] object-cover transition duration-500 group-hover:scale-[1.16]"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 pt-8 pb-3.5 text-white">
                 <div className="text-xs font-bold">{item.title}</div>

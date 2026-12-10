@@ -24,54 +24,31 @@ export default function HeroSection() {
   const [phone, setPhone] = useState("");
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 1024px)", () => {
-      if (!sectionRef.current || !stageRef.current) return;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=480",
-          pin: true,
-          scrub: 0.85,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      tl.fromTo(
-        stageRef.current,
-        { scale: 0.985, y: 0 },
-        {
-          scale: 1.015,
-          y: -16,
-          duration: 1,
-          ease: "power2.inOut",
-        },
-        0
-      ).to(
-        ".hero-portal-img",
-        {
-          scale: 1.04,
-          duration: 1,
-          ease: "none",
-        },
-        0
-      );
-
-      return () => {
-        tl.scrollTrigger?.kill();
-        tl.kill();
-      };
-    });
+    const ctx = gsap.context(() => {
+      if (stageRef.current) {
+        gsap.fromTo(
+          ".hero-portal-img",
+          { scale: 1 },
+          {
+            scale: 1.05,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
 
     const timer = setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5500);
 
     return () => {
-      mm.revert();
+      ctx.revert();
       clearInterval(timer);
     };
   }, []);
@@ -172,19 +149,19 @@ export default function HeroSection() {
             </AnimatePresence>
 
             {/* Bottom-Left Architectural Corner Notch for Project Info */}
-            <div className="absolute bottom-0 left-0 z-20 rounded-tr-[1.75rem] bg-bg pt-3.5 pr-6 pb-2.5 pl-4 sm:pt-4 sm:pr-8 sm:pb-3 sm:pl-5">
-              <div className="font-display text-base font-bold text-ink sm:text-xl">
+            <div className="absolute bottom-0 left-0 z-20 max-w-[62%] rounded-tr-2xl bg-bg pt-2.5 pr-4 pb-2 pl-3 sm:max-w-none sm:rounded-tr-[1.75rem] sm:pt-4 sm:pr-8 sm:pb-3 sm:pl-5">
+              <div className="truncate font-display text-sm font-bold text-ink sm:text-xl">
                 {currentSlide.project}
               </div>
-              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
-                <MapPin className="h-3.5 w-3.5 text-brand" />
-                {currentSlide.location}
+              <div className="mt-0.5 flex items-center gap-1 text-[11px] text-muted sm:gap-1.5 sm:text-xs">
+                <MapPin className="h-3 w-3 shrink-0 text-brand sm:h-3.5 sm:w-3.5" />
+                <span className="truncate">{currentSlide.location}</span>
               </div>
             </div>
 
             {/* Bottom-Right Architectural Corner Notch for Slide Switcher */}
-            <div className="absolute right-0 bottom-0 z-20 rounded-tl-[1.75rem] bg-bg pt-3 pr-3 pb-2.5 pl-4 sm:pt-3.5 sm:pr-4 sm:pb-3 sm:pl-5">
-              <div className="flex items-center gap-1 rounded-full bg-surface p-1 shadow-sm ring-1 ring-ink/8">
+            <div className="absolute right-0 bottom-0 z-20 rounded-tl-2xl bg-bg pt-2 pr-2 pb-2 pl-2.5 sm:rounded-tl-[1.75rem] sm:pt-3.5 sm:pr-4 sm:pb-3 sm:pl-5">
+              <div className="flex items-center gap-0.5 rounded-full bg-surface p-1 shadow-sm ring-1 ring-ink/8 sm:gap-1">
                 {HERO_SLIDES.map((s, idx) => {
                   const active = idx === slideIdx;
                   return (
@@ -193,7 +170,7 @@ export default function HeroSection() {
                       type="button"
                       aria-label={`Select ${s.project}`}
                       onClick={() => setSlideIdx(idx)}
-                      className={`relative rounded-full px-3 py-1.5 font-mono-num text-[11px] font-bold transition ${
+                      className={`relative rounded-full px-2 py-1 font-mono-num text-[10px] font-bold transition sm:px-3 sm:py-1.5 sm:text-[11px] ${
                         active ? "text-white" : "text-ink/55 hover:text-ink"
                       }`}
                     >

@@ -20,14 +20,14 @@ interface TargetPoint {
   accent: boolean;
 }
 
-const COUNT = 1800;
+// High-density 3,200 micro-particles for razor-sharp HiDPI silhouettes
+const COUNT = 3200;
 
 function seededRand(i: number, salt: number) {
   const n = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
   return n - Math.floor(n);
 }
 
-// Helper: sample points along a 3D line segment
 function sampleLine(
   p1: [number, number, number],
   p2: [number, number, number],
@@ -40,7 +40,6 @@ function sampleLine(
   ];
 }
 
-// Generate deterministic 3D point clouds for each Journey stage
 function buildStageTargets(stage: number): TargetPoint[] {
   const pts: TargetPoint[] = [];
 
@@ -51,14 +50,12 @@ function buildStageTargets(stage: number): TargetPoint[] {
 
     if (stage === 0) {
       // Stage 01: 3D Gated Community Archway + Floating Location Pin
-      if (i < COUNT * 0.45) {
-        // Floating 3D Location Pin above arch
+      if (i < COUNT * 0.44) {
         const theta = r1 * Math.PI * 2;
         const v = r2;
         if (v < 0.72) {
-          // Sphere head of pin
           const phi = Math.acos(2 * (v / 0.72) - 1);
-          const rad = 0.42;
+          const rad = 0.4;
           pts.push({
             x: rad * Math.sin(phi) * Math.cos(theta),
             y: -0.58 + rad * Math.cos(phi),
@@ -66,52 +63,46 @@ function buildStageTargets(stage: number): TargetPoint[] {
             accent: true,
           });
         } else {
-          // Tapered bottom cone tip
           const k = (v - 0.72) / 0.28;
-          const rad = (1 - k) * 0.36;
+          const rad = (1 - k) * 0.34;
           pts.push({
             x: rad * Math.cos(theta),
-            y: -0.32 + k * 0.48,
+            y: -0.32 + k * 0.46,
             z: rad * Math.sin(theta),
             accent: true,
           });
         }
       } else {
-        // Architectural Twin-Column Gatehouse Base
         const part = i % 5;
         if (part === 0 || part === 1) {
-          // Left & Right Columns
           const sign = part === 0 ? -1 : 1;
           pts.push({
-            x: sign * (0.68 + (r1 - 0.5) * 0.22),
+            x: sign * (0.68 + (r1 - 0.5) * 0.2),
             y: 0.28 + r2 * 0.68,
-            z: (r3 - 0.5) * 0.28,
+            z: (r3 - 0.5) * 0.26,
             accent: false,
           });
         } else if (part === 2) {
-          // Top Arch Lintel Beam
           pts.push({
-            x: (r1 - 0.5) * 1.68,
-            y: 0.22 + (r2 - 0.5) * 0.14,
-            z: (r3 - 0.5) * 0.28,
+            x: (r1 - 0.5) * 1.66,
+            y: 0.22 + (r2 - 0.5) * 0.12,
+            z: (r3 - 0.5) * 0.26,
             accent: false,
           });
         } else {
-          // Ground Plinth Ring
           const a = r1 * Math.PI * 2;
-          const rad = 0.7 + r2 * 0.45;
+          const rad = 0.72 + r2 * 0.42;
           pts.push({
             x: rad * Math.cos(a),
-            y: 0.96 + (r3 - 0.5) * 0.04,
+            y: 0.96 + (r3 - 0.5) * 0.025,
             z: rad * Math.sin(a) * 0.7,
             accent: r2 > 0.85,
           });
         }
       }
     } else if (stage === 1) {
-      // Stage 02: Full 3D Two-Storey Kerala Villa Wireframe
+      // Stage 02: Crisp 3D Two-Storey Kerala Villa Wireframe
       const edges: [[number, number, number], [number, number, number], boolean][] = [
-        // Ground & Upper Floor Boxes
         [[-0.95, 0.75, -0.55], [0.95, 0.75, -0.55], false],
         [[0.95, 0.75, -0.55], [0.95, 0.75, 0.55], false],
         [[0.95, 0.75, 0.55], [-0.95, 0.75, 0.55], false],
@@ -122,12 +113,10 @@ function buildStageTargets(stage: number): TargetPoint[] {
         [[0.95, 0.75, 0.55], [0.95, 0.12, 0.55], false],
         [[-0.95, 0.75, -0.55], [-0.95, 0.12, -0.55], false],
         [[0.95, 0.75, -0.55], [0.95, 0.12, -0.55], false],
-        // Upper Storey Volume
         [[-0.78, 0.12, -0.45], [-0.78, -0.42, -0.45], false],
         [[0.78, 0.12, -0.45], [0.78, -0.42, -0.45], false],
         [[-0.78, 0.12, 0.45], [-0.78, -0.42, 0.45], false],
         [[0.78, 0.12, 0.45], [0.78, -0.42, 0.45], false],
-        // Crimson Pitched Gable Roof
         [[-0.92, -0.42, 0.54], [0, -0.96, 0], true],
         [[0.92, -0.42, 0.54], [0, -0.96, 0], true],
         [[-0.92, -0.42, -0.54], [0, -0.96, 0], true],
@@ -136,7 +125,6 @@ function buildStageTargets(stage: number): TargetPoint[] {
         [[-0.92, -0.42, -0.54], [0.92, -0.42, -0.54], true],
         [[-0.92, -0.42, -0.54], [-0.92, -0.42, 0.54], true],
         [[0.92, -0.42, -0.54], [0.92, -0.42, 0.54], true],
-        // Balcony Railing & Front Door Accent
         [[-0.35, 0.75, 0.55], [-0.35, 0.34, 0.55], true],
         [[0.05, 0.75, 0.55], [0.05, 0.34, 0.55], true],
         [[-0.35, 0.34, 0.55], [0.05, 0.34, 0.55], true],
@@ -144,32 +132,30 @@ function buildStageTargets(stage: number): TargetPoint[] {
       const e = edges[i % edges.length];
       const [px, py, pz] = sampleLine(e[0], e[1], r1);
       pts.push({
-        x: px + (r2 - 0.5) * 0.035,
-        y: py + (r3 - 0.5) * 0.035,
-        z: pz + (r2 - 0.5) * 0.035,
+        x: px + (r2 - 0.5) * 0.015,
+        y: py + (r3 - 0.5) * 0.015,
+        z: pz + (r2 - 0.5) * 0.015,
         accent: e[2],
       });
     } else if (stage === 2) {
       // Stage 03: Verified Cost Sheet & Floating Crimson Seal / Checkmark
       if (i < COUNT * 0.62) {
-        // 3D Document Slab + Horizontal Spec Lines
         const isBorder = r3 > 0.68;
         if (isBorder) {
           const edge = i % 4;
           const x = edge === 0 ? -0.68 : edge === 1 ? 0.68 : (r1 - 0.5) * 1.36;
           const y = edge === 2 ? -0.88 : edge === 3 ? 0.88 : (r1 - 0.5) * 1.76;
-          pts.push({ x, y, z: (r2 - 0.5) * 0.08, accent: false });
+          pts.push({ x, y, z: (r2 - 0.5) * 0.04, accent: false });
         } else {
           const row = Math.floor(r2 * 5);
           pts.push({
             x: -0.48 + r1 * 0.96,
-            y: -0.55 + row * 0.25 + (r3 - 0.5) * 0.03,
+            y: -0.55 + row * 0.25 + (r3 - 0.5) * 0.015,
             z: 0.04,
             accent: false,
           });
         }
       } else {
-        // Raised 3D Crimson Checkmark & Seal in front of sheet
         const isCheck = r3 > 0.45;
         if (isCheck) {
           const [cx, cy, cz] =
@@ -177,14 +163,14 @@ function buildStageTargets(stage: number): TargetPoint[] {
               ? sampleLine([-0.24, 0.12, 0.38], [-0.04, 0.32, 0.38], r1 / 0.38)
               : sampleLine([-0.04, 0.32, 0.38], [0.34, -0.14, 0.38], (r1 - 0.38) / 0.62);
           pts.push({
-            x: cx + (r2 - 0.5) * 0.04,
-            y: cy + (r2 - 0.5) * 0.04,
-            z: cz + (r2 - 0.5) * 0.05,
+            x: cx + (r2 - 0.5) * 0.02,
+            y: cy + (r2 - 0.5) * 0.02,
+            z: cz + (r2 - 0.5) * 0.03,
             accent: true,
           });
         } else {
           const a = r1 * Math.PI * 2;
-          const rad = 0.42 + (r2 - 0.5) * 0.05;
+          const rad = 0.42 + (r2 - 0.5) * 0.025;
           pts.push({
             x: 0.04 + rad * Math.cos(a),
             y: 0.1 + rad * Math.sin(a),
@@ -196,40 +182,37 @@ function buildStageTargets(stage: number): TargetPoint[] {
     } else {
       // Stage 04: 3D Metallic House Key + Crimson Villa Fob
       if (i < COUNT * 0.55) {
-        // Key Ring Bow & Shaft
         if (r3 < 0.45) {
           const a = r1 * Math.PI * 2;
-          const rad = 0.34 + (r2 - 0.5) * 0.09;
+          const rad = 0.34 + (r2 - 0.5) * 0.05;
           pts.push({
             x: -0.56 + rad * Math.cos(a),
             y: rad * Math.sin(a),
-            z: (r2 - 0.5) * 0.12,
+            z: (r2 - 0.5) * 0.08,
             accent: false,
           });
         } else {
-          // Shaft & Key Teeth
           const isTooth = r2 > 0.72;
           pts.push({
             x: -0.22 + r1 * 1.05,
-            y: isTooth ? 0.08 + (r2 - 0.72) * 0.9 : (r2 - 0.36) * 0.18,
-            z: (r3 - 0.5) * 0.1,
+            y: isTooth ? 0.08 + (r2 - 0.72) * 0.9 : (r2 - 0.36) * 0.14,
+            z: (r3 - 0.5) * 0.06,
             accent: false,
           });
         }
       } else {
-        // Attached 3D Crimson House Fob
         const roof = r3 > 0.55;
         if (roof) {
           const [rx, ry, rz] =
             r1 < 0.5
               ? sampleLine([0.1, 0.25, 0.26], [0.46, -0.08, 0.26], r1 * 2)
               : sampleLine([0.46, -0.08, 0.26], [0.82, 0.25, 0.26], (r1 - 0.5) * 2);
-          pts.push({ x: rx, y: ry + (r2 - 0.5) * 0.05, z: rz + (r2 - 0.5) * 0.14, accent: true });
+          pts.push({ x: rx, y: ry + (r2 - 0.5) * 0.03, z: rz + (r2 - 0.5) * 0.1, accent: true });
         } else {
           pts.push({
             x: 0.18 + r1 * 0.56,
             y: 0.25 + r2 * 0.46,
-            z: 0.26 + (r3 - 0.5) * 0.14,
+            z: 0.26 + (r3 - 0.5) * 0.1,
             accent: true,
           });
         }
@@ -265,7 +248,7 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
         vx: 0,
         vy: 0,
         vz: 0,
-        size: 1.3 + seededRand(i, 99) * 1.4,
+        size: 0.75 + seededRand(i, 99) * 0.7,
         seed: seededRand(i, 77) * Math.PI * 2,
       };
     });
@@ -275,13 +258,28 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
     let pointerY = 0;
     let prevStage = 0;
     let rafId = 0;
+    let inView = true;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
     };
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        if (inView && !rafId) {
+          rafId = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(canvas);
 
     const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -295,27 +293,30 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
     };
 
     resize();
-    window.addEventListener("resize", resize);
     canvas.addEventListener("mousemove", onMove, { passive: true });
     canvas.addEventListener("mouseleave", onLeave);
 
     const render = (time: number) => {
+      if (!inView) {
+        rafId = 0;
+        return;
+      }
+
       const stage = activeIdxRef.current;
       const targets = STAGE_TARGETS[stage];
 
-      // Subtle swirl burst when morphing between stages
       if (stage !== prevStage) {
         for (let i = 0; i < COUNT; i++) {
           const p = particles[i];
           const angle = p.seed + time * 0.001;
-          p.vx += Math.cos(angle) * 0.045;
-          p.vy += (seededRand(i, 12) - 0.5) * 0.04;
-          p.vz += Math.sin(angle) * 0.045;
+          p.vx += Math.cos(angle) * 0.042;
+          p.vy += (seededRand(i, 12) - 0.5) * 0.036;
+          p.vz += Math.sin(angle) * 0.042;
         }
         prevStage = stage;
       }
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
@@ -329,62 +330,39 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
       const cosX = Math.cos(angleX);
       const sinX = Math.sin(angleX);
 
-      const scale = Math.min(w, h) * 0.38;
+      const scale = Math.min(w, h) * 0.39;
       const cx = w * 0.5;
       const cy = h * 0.47;
-
-      const projected: {
-        sx: number;
-        sy: number;
-        z: number;
-        r: number;
-        accent: boolean;
-      }[] = new Array(COUNT);
 
       for (let i = 0; i < COUNT; i++) {
         const p = particles[i];
         const t = targets[i];
 
-        // Spring physics toward target 3D coordinate
-        p.vx = (p.vx + (t.x - p.x) * 0.075) * 0.82;
-        p.vy = (p.vy + (t.y - p.y) * 0.075) * 0.82;
-        p.vz = (p.vz + (t.z - p.z) * 0.075) * 0.82;
+        p.vx = (p.vx + (t.x - p.x) * 0.08) * 0.82;
+        p.vy = (p.vy + (t.y - p.y) * 0.08) * 0.82;
+        p.vz = (p.vz + (t.z - p.z) * 0.08) * 0.82;
 
         p.x += p.vx;
         p.y += p.vy;
         p.z += p.vz;
 
-        // Ambient micro-drift
-        const floatY = Math.sin(time * 0.0018 + p.seed) * 0.012;
+        const floatY = Math.sin(time * 0.0018 + p.seed) * 0.01;
 
-        // 3D Rotation (Y then X)
         const rx = p.x * cosY - p.z * sinY;
         const rz1 = p.x * sinY + p.z * cosY;
         const ry = (p.y + floatY) * cosX - rz1 * sinX;
         const rz = (p.y + floatY) * sinX + rz1 * cosX;
 
         const persp = 3.2 / (3.2 + rz);
-        projected[i] = {
-          sx: cx + rx * scale * persp,
-          sy: cy + ry * scale * persp,
-          z: rz,
-          r: Math.max(0.9, p.size * persp * dpr * 0.78),
-          accent: t.accent,
-        };
-      }
+        const sx = cx + rx * scale * persp;
+        const sy = cy + ry * scale * persp;
+        const sz = Math.max(1.1, p.size * persp * dpr);
+        const alpha = Math.max(0.25, Math.min(0.95, 0.72 - rz * 0.28));
 
-      // Depth sort back-to-front
-      projected.sort((a, b) => b.z - a.z);
-
-      for (let i = 0; i < COUNT; i++) {
-        const pt = projected[i];
-        const alpha = Math.max(0.24, Math.min(0.96, 0.72 - pt.z * 0.28));
-        ctx.fillStyle = pt.accent
+        ctx.fillStyle = t.accent
           ? `rgba(228, 18, 43, ${alpha})`
           : `rgba(245, 244, 240, ${alpha * 0.88})`;
-        ctx.beginPath();
-        ctx.arc(pt.sx, pt.sy, pt.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(sx - sz * 0.5, sy - sz * 0.5, sz, sz);
       }
 
       rafId = requestAnimationFrame(render);
@@ -394,7 +372,8 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      ro.disconnect();
+      io.disconnect();
       canvas.removeEventListener("mousemove", onMove);
       canvas.removeEventListener("mouseleave", onLeave);
     };
