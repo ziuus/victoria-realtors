@@ -12,6 +12,13 @@ import JourneyMorphCanvas from "@/components/JourneyMorphCanvas";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
+const STEP_IMAGES = [
+  "/img/sarovaram.jpg",
+  "/img/madhavam.jpg",
+  "/img/himam.jpg",
+  "/img/pranavam.jpg",
+];
+
 function DrawnStepIcon({ index }: { index: number }) {
   if (index === 0) {
     // Architectural Villa Elevation & Compass
@@ -196,8 +203,16 @@ export default function JourneySection() {
   }, []);
 
   return (
-    <section id="process" className="relative scroll-mt-20 bg-bg py-20 lg:py-24">
-      <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
+    <section id="process" className="relative scroll-mt-20 overflow-hidden bg-bg py-20 lg:py-24">
+      {/* Subtle Background 3D Morphing Particle Atmosphere */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-20"
+      >
+        <JourneyMorphCanvas activeIdx={activeIdx} />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         <ScrollReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <span className="inline-flex items-center rounded-full border border-ink/10 bg-surface px-3.5 py-1 text-xs font-medium text-ink">
@@ -219,20 +234,26 @@ export default function JourneySection() {
         </ScrollReveal>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Full-Height Sticky 3D Particle Morph Stage */}
+          {/* Left: Full-Height Sticky Architectural Villa Photography */}
           <div className="lg:sticky lg:top-24 lg:col-span-6">
-            <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-[0_28px_70px_rgba(20,20,20,0.18)] lg:aspect-auto lg:h-[calc(100vh-8rem)] lg:min-h-[540px] lg:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(228,18,43,0.16),transparent_65%)]"
-              />
-
-              <div className="relative z-10 flex-1">
-                <JourneyMorphCanvas activeIdx={activeIdx} />
-              </div>
-
-              <div className="relative z-20 flex w-full items-center justify-between pt-2">
-                <div className="font-display text-lg font-bold text-white sm:text-xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-ink shadow-[0_24px_60px_rgba(20,20,20,0.12)] lg:aspect-auto lg:h-[calc(100vh-8rem)] lg:min-h-[540px]">
+              {STEP_IMAGES.map((src, idx) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={JOURNEY_STEPS[idx].title}
+                  loading="lazy"
+                  decoding="async"
+                  className={`absolute inset-0 h-full w-full origin-bottom scale-[1.06] object-cover transition-all duration-700 ${
+                    idx === activeIdx
+                      ? "opacity-100 scale-100"
+                      : "pointer-events-none opacity-0 scale-105"
+                  }`}
+                />
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+              <div className="absolute right-6 bottom-6 left-6 flex items-end justify-between text-white">
+                <div className="font-display text-xl font-bold sm:text-2xl">
                   <span className="font-mono-num mr-2 text-brand">
                     {JOURNEY_STEPS[activeIdx].step}
                   </span>
@@ -246,7 +267,7 @@ export default function JourneySection() {
                       aria-label={`Jump to ${st.title}`}
                       onClick={() => setActiveIdx(i)}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        i === activeIdx ? "w-7 bg-brand" : "w-2 bg-white/25"
+                        i === activeIdx ? "w-7 bg-brand" : "w-2 bg-white/35"
                       }`}
                     />
                   ))}

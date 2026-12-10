@@ -248,7 +248,7 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
         vx: 0,
         vy: 0,
         vz: 0,
-        size: 0.75 + seededRand(i, 99) * 0.7,
+        size: 0.72 + seededRand(i, 99) * 0.55,
         seed: seededRand(i, 77) * Math.PI * 2,
       };
     });
@@ -356,13 +356,15 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
         const persp = 3.2 / (3.2 + rz);
         const sx = cx + rx * scale * persp;
         const sy = cy + ry * scale * persp;
-        const sz = Math.max(1.1, p.size * persp * dpr);
-        const alpha = Math.max(0.25, Math.min(0.95, 0.72 - rz * 0.28));
+        const r = Math.max(0.85, p.size * persp * dpr * 0.75);
+        const alpha = Math.max(0.28, Math.min(0.95, 0.78 - rz * 0.28));
 
         ctx.fillStyle = t.accent
           ? `rgba(228, 18, 43, ${alpha})`
-          : `rgba(245, 244, 240, ${alpha * 0.88})`;
-        ctx.fillRect(sx - sz * 0.5, sy - sz * 0.5, sz, sz);
+          : `rgba(20, 20, 20, ${alpha * 0.82})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       rafId = requestAnimationFrame(render);
