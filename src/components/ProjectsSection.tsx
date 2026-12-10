@@ -85,7 +85,7 @@ export default function ProjectsSection({
             trigger: sectionRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: 1.1,
           },
         }
       );
@@ -103,7 +103,7 @@ export default function ProjectsSection({
               trigger: sectionRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 1.1,
             },
           }
         );
@@ -121,7 +121,7 @@ export default function ProjectsSection({
               trigger: sectionRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.85,
+              scrub: 1.1,
             },
           }
         );
@@ -392,7 +392,7 @@ function ProjectCard({
           onOpen();
         }
       }}
-      className="project-card-parallax group flex h-full flex-col rounded-2xl bg-bg shadow-[0_8px_28px_rgba(20,20,20,0.04)] will-change-transform transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
+      className="project-card-parallax group flex h-full flex-col rounded-2xl bg-bg shadow-[0_8px_28px_rgba(20,20,20,0.04)] will-change-transform transition-shadow duration-300 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
     >
       <div className="project-curtain relative aspect-[4/3] overflow-hidden bg-ink">
         <Image
@@ -400,7 +400,7 @@ function ProjectCard({
           alt={project.name}
           fill
           sizes="(max-width: 640px) 85vw, 370px"
-          className="project-img-parallax origin-bottom scale-[1.16] object-cover transition duration-700 will-change-transform group-hover:scale-[1.21]"
+          className="project-img-parallax origin-bottom scale-[1.16] object-cover will-change-transform"
         />
       </div>
 

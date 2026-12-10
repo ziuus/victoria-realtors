@@ -47,7 +47,7 @@ export default function AboutSection() {
               trigger: statsRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 1.1,
             },
           }
         );
@@ -64,7 +64,7 @@ export default function AboutSection() {
             trigger: sectionRef.current,
             start: "top bottom",
             end: "center top",
-            scrub: 0.85,
+            scrub: 1.1,
           },
         }
       );
@@ -82,7 +82,7 @@ export default function AboutSection() {
               trigger: galleryRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 1.1,
             },
           }
         );
@@ -161,7 +161,7 @@ export default function AboutSection() {
                 onMouseEnter={() => setActiveSlice(idx)}
                 onFocus={() => setActiveSlice(idx)}
                 onClick={() => setActiveSlice(idx)}
-                className={`about-slice-parallax group relative h-[260px] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-ink text-left transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:w-[320px] lg:h-full lg:w-auto lg:shrink ${
+                className={`about-slice-parallax group relative h-[260px] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-ink text-left transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:w-[320px] lg:h-full lg:w-auto lg:shrink ${
                   isActive ? "lg:flex-[3.2]" : "lg:flex-[0.85]"
                 }`}
               >

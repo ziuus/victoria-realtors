@@ -44,7 +44,7 @@ export default function BlogsSection() {
             trigger: gridRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: 1.1,
           },
         }
       );
@@ -62,7 +62,7 @@ export default function BlogsSection() {
               trigger: gridRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.85,
+              scrub: 1.1,
             },
           }
         );
@@ -80,7 +80,7 @@ export default function BlogsSection() {
               trigger: gridRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.85,
+              scrub: 1.1,
             },
           }
         );
@@ -118,7 +118,7 @@ export default function BlogsSection() {
                   setReaderPost(post);
                 }
               }}
-              className="blog-parallax-card group flex flex-col rounded-2xl bg-surface shadow-[0_8px_28px_rgba(20,20,20,0.04)] will-change-transform transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
+              className="blog-parallax-card group flex flex-col rounded-2xl bg-surface shadow-[0_8px_28px_rgba(20,20,20,0.04)] will-change-transform transition-shadow duration-300 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
             >
               <div className="blog-curtain relative aspect-[16/10] overflow-hidden bg-ink">
                 <Image
@@ -126,7 +126,7 @@ export default function BlogsSection() {
                   alt={post.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"
-                  className="blog-img-parallax scale-[1.14] object-cover transition duration-700 will-change-transform group-hover:scale-[1.19]"
+                  className="blog-img-parallax scale-[1.14] object-cover will-change-transform"
                 />
               </div>
 

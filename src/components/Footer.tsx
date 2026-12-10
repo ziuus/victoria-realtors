@@ -26,7 +26,7 @@ export default function Footer() {
             trigger: footerRef.current,
             start: "top bottom",
             end: "top 60%",
-            scrub: 0.85,
+            scrub: 1.1,
           },
         }
       );

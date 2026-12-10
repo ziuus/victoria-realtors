@@ -43,7 +43,7 @@ export default function HeroSection() {
                 trigger: sectionRef.current,
                 start: "top top",
                 end: "bottom top",
-                scrub: 0.85,
+                scrub: 1.05,
               },
             }
           );
@@ -59,7 +59,7 @@ export default function HeroSection() {
               trigger: sectionRef.current,
               start: "top top",
               end: "70% top",
-              scrub: 0.85,
+              scrub: 1.05,
             },
           });
         }
@@ -77,7 +77,7 @@ export default function HeroSection() {
               trigger: sectionRef.current,
               start: "top top",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 1.05,
             },
           }
         );
@@ -108,7 +108,7 @@ export default function HeroSection() {
             trigger: sectionRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: 1.05,
           },
         }
       );

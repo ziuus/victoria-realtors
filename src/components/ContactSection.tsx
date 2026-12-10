@@ -36,7 +36,7 @@ export default function ContactSection({
             trigger: sectionRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: 1.1,
           },
         }
       );
@@ -51,7 +51,7 @@ export default function ContactSection({
             trigger: sectionRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: 1.1,
           },
         }
       );
@@ -66,7 +66,7 @@ export default function ContactSection({
             trigger: sectionRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: 1.1,
           },
         }
       );

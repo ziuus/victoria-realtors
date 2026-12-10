@@ -81,7 +81,7 @@ export default function WhySection() {
               trigger: gridRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 1.1,
             },
           }
         );
@@ -101,7 +101,7 @@ export default function WhySection() {
               trigger: prop,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.8,
+              scrub: 1.1,
             },
           }
         );
@@ -186,7 +186,7 @@ export default function WhySection() {
                 width={176}
                 height={176}
                 sizes="176px"
-                className="why-3d-prop pointer-events-none absolute right-2 bottom-2 h-40 w-40 object-contain mix-blend-multiply transition-transform duration-500 will-change-transform group-hover:scale-105 sm:h-44 sm:w-44"
+                className="why-3d-prop pointer-events-none absolute right-2 bottom-2 h-40 w-40 object-contain mix-blend-multiply will-change-transform sm:h-44 sm:w-44"
               />
             </motion.a>
           ))}

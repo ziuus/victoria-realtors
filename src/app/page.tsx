@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MotionConfig } from "motion/react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -14,13 +17,29 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function HomePage() {
   const [selectedProject, setSelectedProject] = useState<string | undefined>(
     undefined
   );
 
+  useEffect(() => {
+    gsap.config({ force3D: true, nullTargetWarn: false });
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ScrollProgressBar />
       <Navbar />
       <main>
@@ -38,6 +57,6 @@ export default function HomePage() {
         />
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }

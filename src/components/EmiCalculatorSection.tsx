@@ -44,7 +44,7 @@ export default function EmiCalculatorSection() {
               trigger: cockpitRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 1.1,
             },
           }
         );
@@ -60,7 +60,7 @@ export default function EmiCalculatorSection() {
             trigger: cockpitRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.9,
+            scrub: 1.1,
           },
         }
       );

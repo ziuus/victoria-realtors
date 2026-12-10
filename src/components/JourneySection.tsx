@@ -57,7 +57,7 @@ export default function JourneySection() {
               trigger: sectionRef.current,
               start: "top 65%",
               end: "bottom 80%",
-              scrub: 1.0,
+              scrub: 1.1,
             },
           }
         );
@@ -76,7 +76,7 @@ export default function JourneySection() {
                 trigger: el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.9,
+                scrub: 1.1,
               },
             }
           );
@@ -94,7 +94,7 @@ export default function JourneySection() {
                 trigger: img,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.9,
+                scrub: 1.1,
               },
             }
           );
@@ -112,7 +112,7 @@ export default function JourneySection() {
                 trigger: el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.9,
+                scrub: 1.1,
               },
             }
           );

@@ -47,7 +47,7 @@ export default function TestimonialsSection() {
             trigger: sectionRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.9,
+            scrub: 1.1,
           },
         }
       );
@@ -65,7 +65,7 @@ export default function TestimonialsSection() {
               trigger: sectionRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 1.1,
             },
           }
         );
