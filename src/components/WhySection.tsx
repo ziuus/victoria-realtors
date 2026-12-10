@@ -69,7 +69,7 @@ export default function WhySection() {
     mm.add("(min-width: 1024px)", () => {
       gsap.utils.toArray<HTMLElement>(".why-parallax-col").forEach((card, idx) => {
         const col = idx % 3;
-        const shift = col === 1 ? 42 : col === 2 ? 24 : 16;
+        const shift = col === 1 ? 84 : col === 2 ? 44 : 24;
         gsap.fromTo(
           card,
           { y: shift },
@@ -87,19 +87,21 @@ export default function WhySection() {
         );
       });
 
-      gsap.utils.toArray<HTMLElement>(".why-3d-prop").forEach((prop) => {
+      gsap.utils.toArray<HTMLElement>(".why-3d-prop").forEach((prop, idx) => {
         gsap.fromTo(
           prop,
-          { y: 16 },
+          { y: 38, rotate: idx % 2 === 0 ? -6 : 6, scale: 0.92 },
           {
-            y: -16,
+            y: -42,
+            rotate: idx % 2 === 0 ? 6 : -6,
+            scale: 1.06,
             force3D: true,
             ease: "none",
             scrollTrigger: {
               trigger: prop,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.75,
+              scrub: 0.8,
             },
           }
         );

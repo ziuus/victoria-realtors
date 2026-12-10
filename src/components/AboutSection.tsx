@@ -39,9 +39,9 @@ export default function AboutSection() {
       if (statsRef.current) {
         gsap.fromTo(
           statsRef.current,
-          { y: 30 },
+          { y: 55 },
           {
-            y: -30,
+            y: -45,
             force3D: true,
             ease: "none",
             scrollTrigger: {
@@ -56,9 +56,9 @@ export default function AboutSection() {
 
       gsap.fromTo(
         ".about-heading-parallax",
-        { y: 20 },
+        { y: 36 },
         {
-          y: -18,
+          y: -30,
           force3D: true,
           ease: "none",
           scrollTrigger: {
@@ -72,9 +72,9 @@ export default function AboutSection() {
 
       gsap.fromTo(
         ".about-reel-single",
-        { xPercent: 0 },
+        { xPercent: 4 },
         {
-          xPercent: -24,
+          xPercent: -36,
           force3D: true,
           ease: "none",
           scrollTrigger: {
@@ -85,6 +85,24 @@ export default function AboutSection() {
           },
         }
       );
+
+      gsap.utils.toArray<HTMLElement>(".about-reel-card").forEach((card, idx) => {
+        gsap.fromTo(
+          card,
+          { y: idx % 2 === 0 ? 18 : -18 },
+          {
+            y: idx % 2 === 0 ? -18 : 18,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: reelWrapRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.9,
+            },
+          }
+        );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -153,7 +171,7 @@ export default function AboutSection() {
           {CLEAN_REEL.map((item) => (
             <div
               key={item.title}
-              className="group relative aspect-[16/10] w-[250px] shrink-0 overflow-hidden rounded-2xl bg-ink sm:w-[340px]"
+              className="about-reel-card group relative aspect-[16/10] w-[250px] shrink-0 overflow-hidden rounded-2xl bg-ink will-change-transform sm:w-[340px]"
             >
               <Image
                 src={item.src}

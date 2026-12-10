@@ -1,19 +1,48 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { ArrowUp, ArrowUpRight, MessageCircle } from "lucide-react";
 import { CONTACT_INFO } from "@/data/victoria";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".footer-cta-parallax",
+        { y: 54, scale: 0.95 },
+        {
+          y: 0,
+          scale: 1,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top bottom",
+            end: "top 60%",
+            scrub: 0.85,
+          },
+        }
+      );
+    }, footerRef);
+    return () => ctx.revert();
+  }, []);
+
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="relative bg-ink pt-16 pb-10 text-white">
+    <footer ref={footerRef} className="relative overflow-x-clip bg-ink pt-16 pb-10 text-white">
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         {/* Top Banner CTA */}
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-white/12 bg-white/[0.04] p-7 sm:flex-row sm:items-center sm:p-10">
+        <div className="footer-cta-parallax flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-white/12 bg-white/[0.04] p-7 will-change-transform sm:flex-row sm:items-center sm:p-10">
           <div>
             <span className="font-mono-num text-xs font-semibold uppercase tracking-[0.22em] text-brand">
               Ready to find your villa?

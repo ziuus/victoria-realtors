@@ -37,19 +37,39 @@ export default function TestimonialsSection() {
 
       gsap.fromTo(
         ".testimonials-track-parallax",
-        { y: 26 },
+        { x: 64, y: 44 },
         {
-          y: -20,
+          x: -64,
+          y: -36,
           force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.85,
+            scrub: 0.9,
           },
         }
       );
+
+      gsap.utils.toArray<HTMLElement>(".testimonial-slide-parallax").forEach((slide, idx) => {
+        const shift = idx % 2 === 0 ? 18 : -22;
+        gsap.fromTo(
+          slide,
+          { y: shift },
+          {
+            y: -shift,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.9,
+            },
+          }
+        );
+      });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -58,7 +78,7 @@ export default function TestimonialsSection() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <section ref={sectionRef} className="relative bg-surface py-20 lg:py-24">
+    <section ref={sectionRef} className="relative overflow-x-clip bg-surface py-20 lg:py-24">
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         <ScrollReveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -100,7 +120,7 @@ export default function TestimonialsSection() {
             {TESTIMONIALS.map((item) => (
               <div
                 key={item.name}
-                className="min-w-0 flex-[0_0_85%] sm:flex-[0_0_400px]"
+                className="testimonial-slide-parallax min-w-0 flex-[0_0_85%] will-change-transform sm:flex-[0_0_400px]"
               >
                 <SpotlightCard className="testimonial-tilt flex h-full flex-col justify-between rounded-2xl bg-bg p-7 shadow-[0_8px_28px_rgba(20,20,20,0.03)]">
                   <div>

@@ -76,9 +76,9 @@ export default function ProjectsSection({
 
       gsap.fromTo(
         ".projects-stage-parallax",
-        { y: 28 },
+        { y: 50 },
         {
-          y: -22,
+          y: -40,
           force3D: true,
           ease: "none",
           scrollTrigger: {
@@ -89,6 +89,43 @@ export default function ProjectsSection({
           },
         }
       );
+
+      gsap.utils.toArray<HTMLElement>(".project-card-parallax").forEach((card, idx) => {
+        const shift = idx % 2 === 0 ? 22 : 54;
+        gsap.fromTo(
+          card,
+          { y: shift },
+          {
+            y: -shift,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.9,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>(".project-img-parallax").forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -8 },
+          {
+            yPercent: 8,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.85,
+            },
+          }
+        );
+      });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -108,7 +145,7 @@ export default function ProjectsSection({
   };
 
   return (
-    <section ref={sectionRef} id="projects" className="relative scroll-mt-20 bg-surface py-20 lg:py-24">
+    <section ref={sectionRef} id="projects" className="relative scroll-mt-20 overflow-x-clip bg-surface py-20 lg:py-24">
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         <ScrollReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
@@ -355,7 +392,7 @@ function ProjectCard({
           onOpen();
         }
       }}
-      className="group flex h-full flex-col rounded-2xl bg-bg shadow-[0_8px_28px_rgba(20,20,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
+      className="project-card-parallax group flex h-full flex-col rounded-2xl bg-bg shadow-[0_8px_28px_rgba(20,20,20,0.04)] will-change-transform transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(20,20,20,0.08)]"
     >
       <div className="project-curtain relative aspect-[4/3] overflow-hidden bg-ink">
         <Image
@@ -363,7 +400,7 @@ function ProjectCard({
           alt={project.name}
           fill
           sizes="(max-width: 640px) 85vw, 370px"
-          className="origin-bottom scale-[1.12] object-cover transition duration-700 group-hover:scale-[1.17]"
+          className="project-img-parallax origin-bottom scale-[1.16] object-cover transition duration-700 will-change-transform group-hover:scale-[1.21]"
         />
       </div>
 

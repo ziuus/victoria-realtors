@@ -35,9 +35,9 @@ export default function BlogsSection() {
 
       gsap.fromTo(
         gridRef.current,
-        { y: 30 },
+        { y: 44 },
         {
-          y: -24,
+          y: -34,
           force3D: true,
           ease: "none",
           scrollTrigger: {
@@ -50,7 +50,7 @@ export default function BlogsSection() {
       );
 
       gsap.utils.toArray<HTMLElement>(".blog-parallax-card").forEach((card, idx) => {
-        const shift = idx === 1 ? 26 : 10;
+        const shift = idx === 1 ? 62 : idx === 2 ? 32 : 16;
         gsap.fromTo(
           card,
           { y: shift },
@@ -67,12 +67,30 @@ export default function BlogsSection() {
           }
         );
       });
+
+      gsap.utils.toArray<HTMLElement>(".blog-img-parallax").forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -8 },
+          {
+            yPercent: 8,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.85,
+            },
+          }
+        );
+      });
     }, gridRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section id="blogs" className="relative scroll-mt-20 bg-bg py-20 lg:py-24">
+    <section id="blogs" className="relative scroll-mt-20 overflow-x-clip bg-bg py-20 lg:py-24">
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         <ScrollReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
@@ -108,7 +126,7 @@ export default function BlogsSection() {
                   alt={post.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  className="blog-img-parallax scale-[1.14] object-cover transition duration-700 will-change-transform group-hover:scale-[1.19]"
                 />
               </div>
 

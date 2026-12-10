@@ -27,9 +27,24 @@ export default function ContactSection({
     mm.add("(min-width: 1024px)", () => {
       gsap.fromTo(
         ".contact-left-parallax",
-        { y: 24 },
+        { y: 34 },
         {
-          y: -20,
+          y: -28,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.85,
+          },
+        }
+      );
+      gsap.fromTo(
+        ".contact-map-parallax",
+        { scale: 0.92 },
+        {
+          scale: 1.03,
           force3D: true,
           ease: "none",
           scrollTrigger: {
@@ -42,9 +57,9 @@ export default function ContactSection({
       );
       gsap.fromTo(
         ".contact-form-parallax",
-        { y: 42 },
+        { y: 74 },
         {
-          y: -28,
+          y: -52,
           force3D: true,
           ease: "none",
           scrollTrigger: {
@@ -103,7 +118,7 @@ export default function ContactSection({
   };
 
   return (
-    <section ref={sectionRef} id="contact" className="relative scroll-mt-20 bg-surface py-20 lg:py-24">
+    <section ref={sectionRef} id="contact" className="relative scroll-mt-20 overflow-x-clip bg-surface py-20 lg:py-24">
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Contact Channels & Map */}
@@ -159,7 +174,7 @@ export default function ContactSection({
               </div>
             </ScrollReveal>
 
-            <div className="overflow-hidden rounded-[1.5rem] border border-ink/10 bg-bg">
+            <div className="contact-map-parallax overflow-hidden rounded-[1.5rem] border border-ink/10 bg-bg will-change-transform">
               <iframe
                 title="Victoria Realtors Head Office Map"
                 src={CONTACT_INFO.mapEmbed}

@@ -32,10 +32,12 @@ export default function EmiCalculatorSection() {
       if (cockpitRef.current) {
         gsap.fromTo(
           cockpitRef.current,
-          { scale: 0.96, y: 40 },
+          { scale: 0.9, rotateX: 8, y: 76 },
           {
-            scale: 1,
-            y: -26,
+            scale: 1.02,
+            rotateX: 0,
+            y: -44,
+            transformPerspective: 1100,
             force3D: true,
             ease: "none",
             scrollTrigger: {
@@ -49,9 +51,9 @@ export default function EmiCalculatorSection() {
       }
       gsap.fromTo(
         ".emi-controls-parallax",
-        { y: 18 },
+        { y: 42 },
         {
-          y: -16,
+          y: -32,
           force3D: true,
           ease: "none",
           scrollTrigger: {
@@ -92,7 +94,7 @@ export default function EmiCalculatorSection() {
   const principalDash = (calc.principalShare / 100) * circumference;
 
   return (
-    <section id="emi" className="relative scroll-mt-20 bg-bg py-20 lg:py-24">
+    <section id="emi" className="relative scroll-mt-20 overflow-x-clip bg-bg py-20 lg:py-24">
       <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-14">
         <ScrollReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>

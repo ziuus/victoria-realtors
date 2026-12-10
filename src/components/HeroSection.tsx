@@ -63,6 +63,37 @@ export default function HeroSection() {
             },
           });
         }
+
+        gsap.fromTo(
+          ".hero-sketch-parallax",
+          { y: 0, x: 0, scale: 1 },
+          {
+            y: -72,
+            x: 28,
+            scale: 1.08,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.9,
+            },
+          }
+        );
+
+        gsap.to(".hero-scroll-cue", {
+          opacity: 0,
+          y: -24,
+          force3D: true,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "35% top",
+            scrub: 0.7,
+          },
+        });
       });
 
       gsap.fromTo(
@@ -118,7 +149,39 @@ export default function HeroSection() {
       id="top"
       className="relative overflow-hidden bg-bg pt-20 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-18 lg:pb-6"
     >
-      <div className="mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">
+      {/* Background Architectural Wireframe Sketch (Right Side, Parallax on Scroll) */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="hero-sketch-parallax pointer-events-none absolute top-10 -right-10 z-0 hidden h-[420px] w-[560px] select-none will-change-transform md:block lg:top-10 lg:-right-4 lg:h-[520px] lg:w-[700px] xl:right-6"
+      >
+        <div className="relative h-full w-full [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_78%)]">
+          <Image
+            src="/img/hero-sketch.jpg"
+            alt=""
+            fill
+            priority
+            sizes="700px"
+            className="object-contain opacity-[0.46] mix-blend-multiply"
+          />
+        </div>
+      </motion.div>
+
+      {/* Left Vertical Editorial Scroll Cue */}
+      <div
+        aria-hidden="true"
+        className="hero-scroll-cue pointer-events-none absolute bottom-16 left-5 z-20 hidden flex-col items-center gap-3 xl:flex 2xl:left-10"
+      >
+        <span className="h-10 w-px bg-ink/15" />
+        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+        <span className="font-mono-num text-[10px] tracking-[0.22em] text-muted uppercase [writing-mode:vertical-rl] rotate-180">
+          Scroll to explore
+        </span>
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">
         {/* Compact Centered Header Lockup */}
         <div
           ref={headerRef}
