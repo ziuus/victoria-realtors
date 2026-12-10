@@ -24,39 +24,97 @@ export default function ContactSection({
 
   useEffect(() => {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
+    const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".contact-left-parallax",
-        { y: 24 },
+        ".contact-field-reveal",
+        { y: 22, opacity: 0 },
         {
-          y: -20,
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.065,
+          ease: "power3.out",
           force3D: true,
-          ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
+            start: "top 75%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".contact-line-draw",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: "power3.out",
+          force3D: true,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".contact-map-reveal",
+        { clipPath: "inset(14% 0% 0% 0%)", scale: 1.06 },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          scale: 1,
+          ease: "none",
+          force3D: true,
+          scrollTrigger: {
+            trigger: ".contact-map-reveal",
+            start: "top 92%",
+            end: "top 45%",
             scrub: 1.1,
           },
         }
       );
-      gsap.fromTo(
-        ".contact-form-parallax",
-        { y: 44 },
-        {
-          y: -28,
-          force3D: true,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.1,
-          },
-        }
-      );
-    });
-    return () => mm.revert();
+
+      mm.add("(min-width: 1024px)", () => {
+        gsap.fromTo(
+          ".contact-left-parallax",
+          { y: 24 },
+          {
+            y: -20,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.1,
+            },
+          }
+        );
+        gsap.fromTo(
+          ".contact-form-parallax",
+          { y: 44 },
+          {
+            y: -28,
+            force3D: true,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.1,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   const [name, setName] = useState("");
@@ -159,7 +217,7 @@ export default function ContactSection({
               </div>
             </ScrollReveal>
 
-            <div className="overflow-hidden rounded-2xl border border-ink/10 bg-bg">
+            <div className="contact-map-reveal overflow-hidden rounded-2xl border border-ink/10 bg-bg will-change-transform">
               <iframe
                 title="Victoria Realtors Head Office Map"
                 src={CONTACT_INFO.mapEmbed}
@@ -181,7 +239,7 @@ export default function ContactSection({
               </h3>
 
               <div className="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-2">
-                <div>
+                <div className="contact-field-reveal relative">
                   <label className="mb-1.5 block text-xs font-medium text-muted">
                     Full Name
                   </label>
@@ -191,11 +249,12 @@ export default function ContactSection({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Rajesh Nair"
-                    className="w-full border-b border-ink/15 bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:border-brand focus:outline-none"
+                    className="peer w-full bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:outline-none"
                   />
+                  <span className="contact-line-draw block h-px w-full origin-left bg-ink/15 transition-colors peer-focus:bg-brand" />
                 </div>
 
-                <div>
+                <div className="contact-field-reveal relative">
                   <label className="mb-1.5 block text-xs font-medium text-muted">
                     Phone / WhatsApp
                   </label>
@@ -205,11 +264,12 @@ export default function ContactSection({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full border-b border-ink/15 bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:border-brand focus:outline-none"
+                    className="peer w-full bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:outline-none"
                   />
+                  <span className="contact-line-draw block h-px w-full origin-left bg-ink/15 transition-colors peer-focus:bg-brand" />
                 </div>
 
-                <div>
+                <div className="contact-field-reveal relative">
                   <label className="mb-1.5 block text-xs font-medium text-muted">
                     Email
                   </label>
@@ -218,18 +278,19 @@ export default function ContactSection({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full border-b border-ink/15 bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:border-brand focus:outline-none"
+                    className="peer w-full bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:outline-none"
                   />
+                  <span className="contact-line-draw block h-px w-full origin-left bg-ink/15 transition-colors peer-focus:bg-brand" />
                 </div>
 
-                <div>
+                <div className="contact-field-reveal relative">
                   <label className="mb-1.5 block text-xs font-medium text-muted">
                     Community
                   </label>
                   <select
                     value={project}
                     onChange={(e) => setProject(e.target.value)}
-                    className="w-full border-b border-ink/15 bg-transparent py-2.5 text-sm font-medium text-ink transition focus:border-brand focus:outline-none"
+                    className="peer w-full bg-transparent py-2.5 text-sm font-medium text-ink transition focus:outline-none"
                   >
                     {ongoingOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -243,9 +304,10 @@ export default function ContactSection({
                         </option>
                       )}
                   </select>
+                  <span className="contact-line-draw block h-px w-full origin-left bg-ink/15 transition-colors peer-focus:bg-brand" />
                 </div>
 
-                <div className="sm:col-span-2">
+                <div className="contact-field-reveal relative sm:col-span-2">
                   <label className="mb-1.5 block text-xs font-medium text-muted">
                     Message
                   </label>
@@ -254,12 +316,13 @@ export default function ContactSection({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Preferred 3 BHK / 4 BHK villa or site visit date..."
-                    className="w-full resize-none border-b border-ink/15 bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:border-brand focus:outline-none"
+                    className="peer w-full resize-none bg-transparent py-2.5 text-sm text-ink transition placeholder:text-muted/45 focus:outline-none"
                   />
+                  <span className="contact-line-draw block h-px w-full origin-left bg-ink/15 transition-colors peer-focus:bg-brand" />
                 </div>
               </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="contact-field-reveal mt-9 flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
