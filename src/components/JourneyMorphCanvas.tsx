@@ -329,7 +329,7 @@ export default function JourneyMorphCanvas({ activeIdx }: { activeIdx: number })
       const cosX = Math.cos(angleX);
       const sinX = Math.sin(angleX);
 
-      const scale = Math.min(w, h) * 0.34;
+      const scale = Math.min(w, h) * 0.38;
       const cx = w * 0.5;
       const cy = h * 0.47;
 

@@ -219,9 +219,9 @@ export default function JourneySection() {
         </ScrollReveal>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Self-Transforming 3D Particle Morph Stage */}
-          <div className="lg:sticky lg:top-28 lg:col-span-6">
-            <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-[0_28px_70px_rgba(20,20,20,0.18)]">
+          {/* Left: Full-Height Sticky 3D Particle Morph Stage */}
+          <div className="lg:sticky lg:top-24 lg:col-span-6">
+            <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-[0_28px_70px_rgba(20,20,20,0.18)] lg:aspect-auto lg:h-[calc(100vh-8rem)] lg:min-h-[540px] lg:p-8">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(228,18,43,0.16),transparent_65%)]"
