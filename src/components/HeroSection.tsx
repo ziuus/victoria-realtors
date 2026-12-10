@@ -16,7 +16,6 @@ interface VillaFrameSpec {
   clipPath: string;
   outlinePath: string;
   ridgePoints: string;
-  bayLines: [number, number, number, number][];
 }
 
 // 5 custom 10-vertex architectural polygons matching each real Victoria villa/gate photo
@@ -28,63 +27,38 @@ const VILLA_FRAMES: VillaFrameSpec[] = [
     outlinePath:
       "M 10 70 L 240 70 L 240 25 L 500 20 L 760 20 L 760 40 L 990 40 L 980 495 L 20 495 L 20 80 Z",
     ridgePoints: "240,25 500,20 760,20",
-    bayLines: [
-      [240, 25, 240, 495],
-      [760, 20, 760, 495],
-      [10, 80, 240, 80],
-    ],
   },
-  // 02: Victoria Madhavam — Left terrace + center pergola + right pitched gable
+  // 02: Victoria Madhavam — Left shingle roof + center pergola + right pitched wooden gable
   {
     clipPath:
-      "polygon(1% 11%, 44% 11%, 46% 4%, 79% 1.5%, 98% 12%, 98% 13%, 99% 13%, 98% 99%, 2% 99%, 2% 13%)",
+      "polygon(1% 13%, 44% 13%, 46% 5%, 76% 4%, 98% 17%, 98% 17%, 99% 17%, 98% 99%, 2% 99%, 2% 15%)",
     outlinePath:
-      "M 10 55 L 440 55 L 460 20 L 790 8 L 980 60 L 980 65 L 990 65 L 980 495 L 20 495 L 20 65 Z",
-    ridgePoints: "460,20 790,8 980,60",
-    bayLines: [
-      [440, 55, 440, 495],
-      [620, 35, 620, 495],
-      [10, 65, 440, 65],
-    ],
+      "M 10 65 L 440 65 L 460 25 L 760 20 L 980 85 L 980 85 L 990 85 L 980 495 L 20 495 L 20 75 Z",
+    ridgePoints: "460,25 760,20 980,85",
   },
   // 03: Victoria Samrruddhi — Sweeping corner-apex pitched roof
   {
     clipPath:
-      "polygon(1% 15%, 22% 10%, 35% 6%, 49% 1.5%, 76% 8%, 92% 12%, 99% 12%, 98% 99%, 2% 99%, 2% 17%)",
+      "polygon(1% 20%, 22% 13%, 35% 8%, 49% 2%, 76% 9%, 92% 15%, 99% 15%, 98% 99%, 2% 99%, 2% 22%)",
     outlinePath:
-      "M 10 75 L 220 50 L 350 30 L 490 8 L 760 40 L 920 60 L 990 60 L 980 495 L 20 495 L 20 85 Z",
-    ridgePoints: "10,75 490,8 920,60",
-    bayLines: [
-      [490, 8, 490, 495],
-      [760, 40, 760, 495],
-      [220, 50, 220, 495],
-    ],
+      "M 10 100 L 220 65 L 350 40 L 490 10 L 760 45 L 920 75 L 990 75 L 980 495 L 20 495 L 20 110 Z",
+    ridgePoints: "10,100 490,10 920,75",
   },
   // 04: Victoria Himam — Twin-wing courtyard + pitched right peak
   {
     clipPath:
-      "polygon(1% 12%, 42% 6%, 52% 2%, 62% 6%, 79% 1.5%, 97% 11%, 99% 11%, 98% 99%, 2% 99%, 2% 14%)",
+      "polygon(1% 14%, 43% 8%, 52% 3%, 61% 8%, 78% 3%, 97% 15%, 99% 15%, 98% 99%, 2% 99%, 2% 16%)",
     outlinePath:
-      "M 10 60 L 420 30 L 520 10 L 620 30 L 790 8 L 970 55 L 990 55 L 980 495 L 20 495 L 20 70 Z",
-    ridgePoints: "420,30 520,10 620,30 790,8 970,55",
-    bayLines: [
-      [420, 30, 420, 495],
-      [620, 30, 620, 495],
-      [10, 70, 420, 70],
-    ],
+      "M 10 70 L 430 40 L 520 15 L 610 40 L 780 15 L 970 75 L 990 75 L 980 495 L 20 495 L 20 80 Z",
+    ridgePoints: "430,40 520,15 610,40",
   },
   // 05: Victoria Sarovaram — Grand twin-pylon community archway
   {
     clipPath:
-      "polygon(1% 13%, 18% 13%, 20% 2%, 33% 6%, 47% 2%, 49% 12%, 99% 12%, 98% 99%, 2% 99%, 2% 15%)",
+      "polygon(1% 24%, 18% 24%, 20% 10%, 33% 14%, 46% 10%, 48% 24%, 99% 24%, 98% 99%, 2% 99%, 2% 26%)",
     outlinePath:
-      "M 10 65 L 180 65 L 200 10 L 330 30 L 470 10 L 490 60 L 990 60 L 980 495 L 20 495 L 20 75 Z",
-    ridgePoints: "200,10 330,30 470,10",
-    bayLines: [
-      [200, 10, 200, 495],
-      [470, 10, 470, 495],
-      [490, 60, 990, 60],
-    ],
+      "M 10 120 L 180 120 L 200 50 L 330 70 L 460 50 L 480 120 L 990 120 L 980 495 L 20 495 L 20 130 Z",
+    ridgePoints: "200,50 330,70 460,50",
   },
 ];
 
@@ -93,11 +67,32 @@ gsap.registerPlugin(ScrollTrigger);
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const portalRef = useRef<HTMLDivElement>(null);
+  const outlineRef = useRef<SVGPathElement>(null);
+  const ridgeRef = useRef<SVGPolylineElement>(null);
   const [slideIdx, setSlideIdx] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [location, setLocation] = useState("Palakkad");
   const [villaType, setVillaType] = useState("3 BHK Villa");
   const [phone, setPhone] = useState("");
+
+  // Synchronize SVG perimeter & crimson ridge morph smoothly with clip-path transition
+  useEffect(() => {
+    const spec = VILLA_FRAMES[slideIdx];
+    if (outlineRef.current) {
+      gsap.to(outlineRef.current, {
+        attr: { d: spec.outlinePath },
+        duration: 0.7,
+        ease: "power3.inOut",
+      });
+    }
+    if (ridgeRef.current) {
+      gsap.to(ridgeRef.current, {
+        attr: { points: spec.ridgePoints },
+        duration: 0.7,
+        ease: "power3.inOut",
+      });
+    }
+  }, [slideIdx]);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -254,7 +249,7 @@ export default function HeroSection() {
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-              {/* Dynamic Per-Villa Perimeter Molding & Crimson Roof Ridge (unobstructed photo interior) */}
+              {/* Dynamic Per-Villa Perimeter Molding & Crimson Roof Ridge (GSAP synchronized) */}
               <svg
                 viewBox="0 0 1000 500"
                 preserveAspectRatio="none"
@@ -262,23 +257,23 @@ export default function HeroSection() {
                 className="pointer-events-none absolute inset-0 z-10 h-full w-full"
               >
                 <path
-                  d={currentFrame.outlinePath}
+                  ref={outlineRef}
+                  d={VILLA_FRAMES[0].outlinePath}
                   fill="none"
                   stroke="rgba(255,255,255,0.9)"
                   strokeWidth="4"
                   vectorEffect="non-scaling-stroke"
-                  className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
 
                 <polyline
-                  points={currentFrame.ridgePoints}
+                  ref={ridgeRef}
+                  points={VILLA_FRAMES[0].ridgePoints}
                   fill="none"
                   stroke="#e4122b"
                   strokeWidth="4.5"
                   strokeLinecap="square"
                   strokeLinejoin="miter"
                   vectorEffect="non-scaling-stroke"
-                  className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
               </svg>
 
