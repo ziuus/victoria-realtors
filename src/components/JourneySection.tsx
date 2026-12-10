@@ -4,19 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { JOURNEY_STEPS } from "@/data/victoria";
 import { ScrollReveal } from "@/components/ui/MotionPrimitives";
+import JourneyMorphCanvas from "@/components/JourneyMorphCanvas";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
-
-const STEP_3D_MODELS = [
-  { src: "/img/3d-corridor.jpg", label: "Community & Corridor" },
-  { src: "/img/3d-blueprint.jpg", label: "3D Site Plan & Elevation" },
-  { src: "/img/3d-finance.jpg", label: "Verified Deed & Loan" },
-  { src: "/img/3d-keys.jpg", label: "Keys & Handover" },
-];
 
 function DrawnStepIcon({ index }: { index: number }) {
   if (index === 0) {
@@ -144,32 +138,6 @@ export default function JourneySection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const railFillRef = useRef<HTMLDivElement>(null);
-  const stage3dRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const stage = stage3dRef.current;
-    if (!stage) return;
-    const rx = gsap.quickTo(stage, "rotateY", { duration: 0.45, ease: "power2.out" });
-    const ry = gsap.quickTo(stage, "rotateX", { duration: 0.45, ease: "power2.out" });
-
-    const onMove = (e: MouseEvent) => {
-      const rect = stage.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      rx(px * 14);
-      ry(py * -10);
-    };
-    const onLeave = () => {
-      rx(0);
-      ry(0);
-    };
-    stage.addEventListener("mousemove", onMove);
-    stage.addEventListener("mouseleave", onLeave);
-    return () => {
-      stage.removeEventListener("mousemove", onMove);
-      stage.removeEventListener("mouseleave", onLeave);
-    };
-  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -251,49 +219,20 @@ export default function JourneySection() {
         </ScrollReveal>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Interactive 3D Spatial Stage morphing per Journey step */}
-          <div className="lg:sticky lg:top-28 lg:col-span-6 [perspective:1200px]">
-            <div
-              ref={stage3dRef}
-              className="relative flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-surface p-8 shadow-[0_24px_60px_rgba(20,20,20,0.06)] [transform-style:preserve-3d]"
-            >
-              {/* Soft Studio Radial Spotlight & Perspective Floor Rings */}
+          {/* Left: Self-Transforming 3D Particle Morph Stage */}
+          <div className="lg:sticky lg:top-28 lg:col-span-6">
+            <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-[0_28px_70px_rgba(20,20,20,0.18)]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-72 w-72 rounded-full bg-brand/[0.06] blur-2xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-14 h-28 w-72 rounded-[100%] border border-ink/8 bg-bg/60"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-16 h-20 w-52 rounded-[100%] border border-brand/20"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(228,18,43,0.16),transparent_65%)]"
               />
 
-              {/* 3D Morphing Object Stage */}
-              <div className="relative z-10 flex flex-1 items-center justify-center [transform:translateZ(40px)]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={STEP_3D_MODELS[activeIdx].src}
-                    initial={{ opacity: 0, rotateY: -36, scale: 0.84, y: 18 }}
-                    animate={{ opacity: 1, rotateY: 0, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, rotateY: 36, scale: 0.84, y: -18 }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex flex-col items-center"
-                  >
-                    <img
-                      src={STEP_3D_MODELS[activeIdx].src}
-                      alt={STEP_3D_MODELS[activeIdx].label}
-                      className="h-56 w-56 object-contain mix-blend-multiply sm:h-68 sm:w-68"
-                    />
-                  </motion.div>
-                </AnimatePresence>
+              <div className="relative z-10 flex-1">
+                <JourneyMorphCanvas activeIdx={activeIdx} />
               </div>
 
-              {/* Minimal Bottom Step Indicator */}
               <div className="relative z-20 flex w-full items-center justify-between pt-2">
-                <div className="font-display text-lg font-bold text-ink sm:text-xl">
+                <div className="font-display text-lg font-bold text-white sm:text-xl">
                   <span className="font-mono-num mr-2 text-brand">
                     {JOURNEY_STEPS[activeIdx].step}
                   </span>
@@ -307,7 +246,7 @@ export default function JourneySection() {
                       aria-label={`Jump to ${st.title}`}
                       onClick={() => setActiveIdx(i)}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        i === activeIdx ? "w-7 bg-brand" : "w-2 bg-ink/15"
+                        i === activeIdx ? "w-7 bg-brand" : "w-2 bg-white/25"
                       }`}
                     />
                   ))}
