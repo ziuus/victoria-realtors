@@ -22,8 +22,7 @@
   --color-hero: var(--dark-hero);
   --font-sans: var(--font-jakarta);
   --font-head: var(--font-quicksand);
-  --font-display: var(--font-space);
-  --font-editorial: var(--font-editorial);
+  --font-display: var(--font-display-outfit);
   --font-mono: var(--font-jetbrains);
 }
 

@@ -147,28 +147,8 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="top"
-      className="relative overflow-hidden bg-bg pt-22 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-24 lg:pb-6"
+      className="relative overflow-hidden bg-bg pt-22 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-22 lg:pb-6"
     >
-      {/* Unobstructed Architectural Wireframe Sketch on Right */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="hero-sketch-parallax pointer-events-none absolute top-14 -right-6 z-0 hidden h-[360px] w-[540px] select-none will-change-transform lg:block lg:top-16 lg:right-0 lg:h-[400px] lg:w-[620px] xl:right-6"
-      >
-        <div className="relative h-full w-full [mask-image:radial-gradient(ellipse_78%_72%_at_65%_45%,black_34%,transparent_80%)]">
-          <Image
-            src="/img/hero-sketch-v2.jpg"
-            alt=""
-            fill
-            priority
-            sizes="620px"
-            className="object-contain object-right opacity-[0.44] mix-blend-multiply"
-          />
-        </div>
-      </motion.div>
-
       {/* Left Vertical Editorial Scroll Cue Leading to Next Section */}
       <div
         aria-hidden="true"
@@ -182,59 +162,81 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">
-        {/* Clean Left-Aligned Editorial Stack (Leaving Right Canvas Open for Sketch) */}
+        {/* Balanced 12-Col Architectural Header: Left Editorial Stack + Right Wireframe Elevation */}
         <div
           ref={headerRef}
-          className="relative z-20 max-w-2xl will-change-transform"
+          className="relative z-20 grid items-end gap-6 will-change-transform lg:grid-cols-12 lg:gap-8"
         >
-          <div className="mb-3 flex items-center gap-2.5 sm:gap-3">
-            <span className="h-px w-6 shrink-0 bg-brand sm:w-8" />
-            <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.13em] text-muted sm:text-[11px] sm:tracking-[0.2em]">
-              Est. 2005 · Palakkad · Thrissur · Ottapalam
-            </span>
+          <div className="lg:col-span-7">
+            <div className="mb-3 flex items-center gap-2.5 sm:gap-3">
+              <span className="h-px w-6 shrink-0 bg-brand sm:w-8" />
+              <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.13em] text-muted sm:text-[11px] sm:tracking-[0.2em]">
+                Est. 2005 · Palakkad · Thrissur · Ottapalam
+              </span>
+            </div>
+
+            <h1 className="font-display text-4xl font-bold leading-[1.03] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[4rem]">
+              <WordSlideReveal text="Thoughtful Villas," className="block" />
+              <span className="block">
+                <span className="text-brand">
+                  <WordSlideReveal text="Rooted in" delay={0.14} />
+                </span>
+                <WordSlideReveal text="Kerala." delay={0.26} />
+              </span>
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="mt-3.5 max-w-md text-sm leading-relaxed text-muted sm:text-base"
+            >
+              Clear-title villa enclaves crafted over two decades for more than
+              1,000 families across Kerala.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.36 }}
+              className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
+            >
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_28px_rgba(228,18,43,0.24)] transition hover:bg-brand-dark sm:gap-2 sm:px-7 sm:py-3 sm:text-sm"
+              >
+                Explore Communities
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-5 py-2.5 text-xs font-semibold text-ink shadow-sm transition hover:border-ink hover:bg-ink hover:text-white sm:px-7 sm:py-3 sm:text-sm"
+              >
+                Request Quote
+              </button>
+            </motion.div>
           </div>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[4.15rem]">
-            <WordSlideReveal text="Thoughtful Villas," className="block" />
-            <span className="block">
-              <span className="text-brand">
-                <WordSlideReveal text="Rooted in " delay={0.14} />
-              </span>
-              <WordSlideReveal text="Kerala." delay={0.26} />
-            </span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
-            className="mt-3.5 max-w-md text-sm leading-relaxed text-muted sm:text-base"
-          >
-            Clear-title villa enclaves crafted over two decades for more than
-            1,000 families across Kerala.
-          </motion.p>
-
+          {/* Right 5 Columns: Integrated Architectural Wireframe Elevation */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.36 }}
-            className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
+            aria-hidden="true"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.0, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="hero-sketch-parallax pointer-events-none relative hidden h-[270px] w-full select-none will-change-transform lg:col-span-5 lg:block xl:h-[300px]"
           >
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_28px_rgba(228,18,43,0.24)] transition hover:bg-brand-dark sm:gap-2 sm:px-7 sm:py-3 sm:text-sm"
-            >
-              Explore Communities
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-5 py-2.5 text-xs font-semibold text-ink shadow-sm transition hover:border-ink hover:bg-ink hover:text-white sm:px-7 sm:py-3 sm:text-sm"
-            >
-              Request Quote
-            </button>
+            <div className="relative h-full w-full [mask-image:radial-gradient(ellipse_85%_85%_at_55%_55%,black_40%,transparent_86%)]">
+              <Image
+                src="/img/hero-sketch-v2.jpg"
+                alt=""
+                fill
+                priority
+                sizes="560px"
+                className="object-contain object-bottom opacity-[0.48] mix-blend-multiply"
+              />
+            </div>
           </motion.div>
         </div>
 
@@ -243,11 +245,11 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-7"
+          className="mt-5"
         >
           <div
             ref={stageRef}
-            className="relative mx-auto h-[46vh] min-h-[340px] w-full max-w-[84rem] overflow-hidden rounded-[2rem] bg-ink ring-1 ring-ink/10 shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:h-[52vh] lg:h-[57vh]"
+            className="relative mx-auto h-[46vh] min-h-[340px] w-full max-w-[84rem] overflow-hidden rounded-[2rem] bg-ink ring-1 ring-ink/10 shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:h-[50vh] lg:h-[54vh]"
           >
             <AnimatePresence mode="sync">
               <motion.div

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import {
-  Instrument_Serif,
   JetBrains_Mono,
+  Outfit,
   Plus_Jakarta_Sans,
   Quicksand,
-  Space_Grotesk,
 } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -21,17 +20,10 @@ const quicksand = Quicksand({
   weight: ["500", "600", "700"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space",
+const outfit = Outfit({
+  variable: "--font-display-outfit",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-editorial",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -58,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${quicksand.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${quicksand.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased selection:bg-brand selection:text-white">
         {children}
