@@ -188,9 +188,9 @@ export default function HeroSection() {
           className="relative z-20 grid items-end gap-6 will-change-transform lg:grid-cols-12 lg:gap-10"
         >
           <div className="lg:col-span-7">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-px w-8 bg-brand" />
-              <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+            <div className="mb-3 flex items-center gap-2.5 sm:gap-3">
+              <span className="h-px w-6 shrink-0 bg-brand sm:w-8" />
+              <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.13em] text-muted sm:text-[11px] sm:tracking-[0.2em]">
                 Est. 2005 · Palakkad · Thrissur · Ottapalam
               </span>
             </div>
@@ -224,20 +224,20 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.36 }}
-              className="mt-5 flex flex-wrap items-center gap-3.5"
+              className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3.5"
             >
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(228,18,43,0.24)] transition hover:bg-brand-dark"
+                className="group inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_28px_rgba(228,18,43,0.24)] transition hover:bg-brand-dark sm:gap-2 sm:px-7 sm:py-3 sm:text-sm"
               >
                 Explore Communities
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" />
               </a>
 
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-7 py-3 text-sm font-semibold text-ink shadow-sm transition hover:border-ink hover:bg-ink hover:text-white"
+                className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-5 py-2.5 text-xs font-semibold text-ink shadow-sm transition hover:border-ink hover:bg-ink hover:text-white sm:px-7 sm:py-3 sm:text-sm"
               >
                 Request Quote
               </button>
@@ -297,9 +297,9 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Bottom-Right Architectural Corner Notch for Slide Switcher */}
-            <div className="absolute right-0 bottom-0 z-20 rounded-tl-2xl bg-bg pt-2 pr-2 pb-2 pl-2.5 sm:rounded-tl-[1.75rem] sm:pt-3.5 sm:pr-4 sm:pb-3 sm:pl-5">
-              <div className="flex items-center gap-0.5 rounded-full bg-surface p-1 shadow-sm ring-1 ring-ink/8 sm:gap-1">
+            {/* Slide Switcher (Top-Right Floating Pill on Mobile so WhatsApp FAB never overlaps; Bottom-Right Carved Notch on sm+) */}
+            <div className="absolute top-3 right-3 z-20 sm:top-auto sm:right-0 sm:bottom-0 sm:rounded-tl-[1.75rem] sm:bg-bg sm:pt-3.5 sm:pr-4 sm:pb-3 sm:pl-5">
+              <div className="flex items-center gap-0.5 rounded-full bg-surface/95 p-1 shadow-sm ring-1 ring-ink/8 backdrop-blur-md sm:gap-1 sm:bg-surface">
                 {HERO_SLIDES.map((s, idx) => {
                   const active = idx === slideIdx;
                   return (
