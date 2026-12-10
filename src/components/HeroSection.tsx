@@ -12,93 +12,22 @@ import { WordSlideReveal } from "@/components/ui/MotionPrimitives";
 const LOCATIONS = ["Palakkad", "Thrissur", "Ottapalam", "Irinjalakuda"];
 const VILLA_TYPES = ["3 BHK Villa", "4 BHK Villa", "Premium Villa", "Not sure yet"];
 
-interface VillaFrameSpec {
-  clipPath: string;
-  outlinePath: string;
-  ridgePoints: string;
-}
-
-// 5 custom 10-vertex architectural polygons matching each real Victoria villa/gate photo
-const VILLA_FRAMES: VillaFrameSpec[] = [
-  // 01: Victoria Pranavam — Modern cantilevered flat terrace
-  {
-    clipPath:
-      "polygon(1% 14%, 24% 14%, 24% 5%, 50% 4%, 76% 4%, 76% 8%, 99% 8%, 98% 99%, 2% 99%, 2% 16%)",
-    outlinePath:
-      "M 10 70 L 240 70 L 240 25 L 500 20 L 760 20 L 760 40 L 990 40 L 980 495 L 20 495 L 20 80 Z",
-    ridgePoints: "240,25 500,20 760,20",
-  },
-  // 02: Victoria Madhavam — Left shingle roof + center pergola + right pitched wooden gable
-  {
-    clipPath:
-      "polygon(1% 13%, 44% 13%, 46% 5%, 76% 4%, 98% 17%, 98% 17%, 99% 17%, 98% 99%, 2% 99%, 2% 15%)",
-    outlinePath:
-      "M 10 65 L 440 65 L 460 25 L 760 20 L 980 85 L 980 85 L 990 85 L 980 495 L 20 495 L 20 75 Z",
-    ridgePoints: "460,25 760,20 980,85",
-  },
-  // 03: Victoria Samrruddhi — Sweeping corner-apex pitched roof
-  {
-    clipPath:
-      "polygon(1% 20%, 22% 13%, 35% 8%, 49% 2%, 76% 9%, 92% 15%, 99% 15%, 98% 99%, 2% 99%, 2% 22%)",
-    outlinePath:
-      "M 10 100 L 220 65 L 350 40 L 490 10 L 760 45 L 920 75 L 990 75 L 980 495 L 20 495 L 20 110 Z",
-    ridgePoints: "10,100 490,10 920,75",
-  },
-  // 04: Victoria Himam — Twin-wing courtyard + pitched right peak
-  {
-    clipPath:
-      "polygon(1% 14%, 43% 8%, 52% 3%, 61% 8%, 78% 3%, 97% 15%, 99% 15%, 98% 99%, 2% 99%, 2% 16%)",
-    outlinePath:
-      "M 10 70 L 430 40 L 520 15 L 610 40 L 780 15 L 970 75 L 990 75 L 980 495 L 20 495 L 20 80 Z",
-    ridgePoints: "430,40 520,15 610,40",
-  },
-  // 05: Victoria Sarovaram — Grand twin-pylon community archway
-  {
-    clipPath:
-      "polygon(1% 24%, 18% 24%, 20% 10%, 33% 14%, 46% 10%, 48% 24%, 99% 24%, 98% 99%, 2% 99%, 2% 26%)",
-    outlinePath:
-      "M 10 120 L 180 120 L 200 50 L 330 70 L 460 50 L 480 120 L 990 120 L 980 495 L 20 495 L 20 130 Z",
-    ridgePoints: "200,50 330,70 460,50",
-  },
-];
-
 gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const portalRef = useRef<HTMLDivElement>(null);
-  const outlineRef = useRef<SVGPathElement>(null);
-  const ridgeRef = useRef<SVGPolylineElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [slideIdx, setSlideIdx] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [location, setLocation] = useState("Palakkad");
   const [villaType, setVillaType] = useState("3 BHK Villa");
   const [phone, setPhone] = useState("");
 
-  // Synchronize SVG perimeter & crimson ridge morph smoothly with clip-path transition
-  useEffect(() => {
-    const spec = VILLA_FRAMES[slideIdx];
-    if (outlineRef.current) {
-      gsap.to(outlineRef.current, {
-        attr: { d: spec.outlinePath },
-        duration: 0.7,
-        ease: "power3.inOut",
-      });
-    }
-    if (ridgeRef.current) {
-      gsap.to(ridgeRef.current, {
-        attr: { points: spec.ridgePoints },
-        duration: 0.7,
-        ease: "power3.inOut",
-      });
-    }
-  }, [slideIdx]);
-
   useEffect(() => {
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px)", () => {
-      if (!sectionRef.current || !portalRef.current) return;
+      if (!sectionRef.current || !stageRef.current) return;
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -112,11 +41,11 @@ export default function HeroSection() {
       });
 
       tl.fromTo(
-        portalRef.current,
+        stageRef.current,
         { scale: 0.985, y: 0 },
         {
-          scale: 1.02,
-          y: -18,
+          scale: 1.015,
+          y: -16,
           duration: 1,
           ease: "power2.inOut",
         },
@@ -124,7 +53,7 @@ export default function HeroSection() {
       ).to(
         ".hero-portal-img",
         {
-          scale: 1.03,
+          scale: 1.04,
           duration: 1,
           ease: "none",
         },
@@ -164,18 +93,17 @@ export default function HeroSection() {
   };
 
   const currentSlide = HERO_SLIDES[slideIdx];
-  const currentFrame = VILLA_FRAMES[slideIdx];
 
   return (
     <section
       ref={sectionRef}
       id="top"
-      className="relative overflow-hidden bg-bg pt-20 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-18 lg:pb-4"
+      className="relative overflow-hidden bg-bg pt-20 pb-8 text-ink lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-18 lg:pb-6"
     >
       <div className="mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">
-        {/* Floating Header Lockup — sits crisply above the rising Villa Frame */}
+        {/* Compact Centered Header Lockup */}
         <div className="relative z-20 mx-auto max-w-4xl text-center">
-          <h1 className="font-display text-4xl font-bold leading-[1.02] text-ink sm:text-6xl lg:text-[4.15rem]">
+          <h1 className="font-display text-4xl font-bold leading-[1.02] text-ink sm:text-5xl lg:text-[3.85rem]">
             <WordSlideReveal text="Kerala's Largest" className="block" />
             <span className="block">
               <span className="text-brand">
@@ -212,111 +140,78 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center rounded-full border border-ink/15 bg-surface/90 px-7 py-3 text-sm font-semibold text-ink shadow-sm backdrop-blur-sm transition hover:border-ink hover:bg-ink hover:text-white"
+              className="inline-flex items-center rounded-full border border-ink/15 bg-surface px-7 py-3 text-sm font-semibold text-ink shadow-sm transition hover:border-ink hover:bg-ink hover:text-white"
             >
               Request Quote
             </button>
           </motion.div>
         </div>
 
-        {/* Dynamic Per-Slide Villa Frame with generous gap under CTA buttons */}
+        {/* Full-Width Uncut Architectural Villa Showcase with Carved Corner Notches */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative z-10 mt-4 sm:mt-5 lg:mt-4"
+          className="mt-6"
         >
           <div
-            ref={portalRef}
-            className="relative mx-auto max-w-[74rem] drop-shadow-[0_32px_64px_rgba(20,20,20,0.16)]"
+            ref={stageRef}
+            className="relative mx-auto h-[46vh] min-h-[340px] w-full max-w-[84rem] overflow-hidden rounded-[2rem] bg-ink shadow-[0_28px_70px_rgba(20,20,20,0.14)] sm:h-[52vh] lg:h-[58vh]"
           >
-            <div
-              style={{ clipPath: currentFrame.clipPath }}
-              className="relative aspect-[16/7.5] w-full overflow-hidden bg-ink transition-[clip-path] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[55vh] lg:aspect-auto"
-            >
-              <AnimatePresence mode="sync">
-                <motion.img
-                  key={currentSlide.src}
-                  src={currentSlide.src}
-                  alt={currentSlide.alt}
-                  initial={{ opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                  className="hero-portal-img absolute inset-0 h-full w-full origin-bottom object-cover object-center"
-                />
-              </AnimatePresence>
+            <AnimatePresence mode="sync">
+              <motion.img
+                key={currentSlide.src}
+                src={currentSlide.src}
+                alt={currentSlide.alt}
+                initial={{ opacity: 0, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+                className="hero-portal-img absolute inset-0 h-full w-full origin-bottom object-cover object-center"
+              />
+            </AnimatePresence>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            {/* Bottom-Left Architectural Corner Notch for Project Info */}
+            <div className="absolute bottom-0 left-0 z-20 rounded-tr-[1.75rem] bg-bg pt-3.5 pr-6 pb-2.5 pl-4 sm:pt-4 sm:pr-8 sm:pb-3 sm:pl-5">
+              <div className="font-display text-base font-bold text-ink sm:text-xl">
+                {currentSlide.project}
+              </div>
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
+                <MapPin className="h-3.5 w-3.5 text-brand" />
+                {currentSlide.location}
+              </div>
+            </div>
 
-              {/* Dynamic Per-Villa Perimeter Molding & Crimson Roof Ridge (GSAP synchronized) */}
-              <svg
-                viewBox="0 0 1000 500"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-              >
-                <path
-                  ref={outlineRef}
-                  d={VILLA_FRAMES[0].outlinePath}
-                  fill="none"
-                  stroke="rgba(255,255,255,0.9)"
-                  strokeWidth="4"
-                  vectorEffect="non-scaling-stroke"
-                />
-
-                <polyline
-                  ref={ridgeRef}
-                  points={VILLA_FRAMES[0].ridgePoints}
-                  fill="none"
-                  stroke="#e4122b"
-                  strokeWidth="4.5"
-                  strokeLinecap="square"
-                  strokeLinejoin="miter"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-
-              <div className="absolute right-[4.5%] bottom-5 left-[4.5%] z-20 flex flex-wrap items-end justify-between gap-4 sm:bottom-7">
-                <div className="text-white">
-                  <div className="font-display text-lg font-bold sm:text-2xl">
-                    {currentSlide.project}
-                  </div>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-white/80 sm:text-sm">
-                    <MapPin className="h-3.5 w-3.5 text-brand" />
-                    {currentSlide.location}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1 rounded-full border border-white/20 bg-black/50 p-1.5 backdrop-blur-xl">
-                  {HERO_SLIDES.map((s, idx) => {
-                    const active = idx === slideIdx;
-                    return (
-                      <button
-                        key={s.src}
-                        type="button"
-                        aria-label={`Select ${s.project}`}
-                        onClick={() => setSlideIdx(idx)}
-                        className={`relative rounded-full px-3 py-1.5 font-mono-num text-[11px] font-bold transition ${
-                          active ? "text-white" : "text-white/65 hover:text-white"
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="heroSlideDock"
-                            transition={{
-                              type: "spring",
-                              stiffness: 360,
-                              damping: 30,
-                            }}
-                            className="absolute inset-0 rounded-full bg-brand"
-                          />
-                        )}
-                        <span className="relative z-10">0{idx + 1}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+            {/* Bottom-Right Architectural Corner Notch for Slide Switcher */}
+            <div className="absolute right-0 bottom-0 z-20 rounded-tl-[1.75rem] bg-bg pt-3 pr-3 pb-2.5 pl-4 sm:pt-3.5 sm:pr-4 sm:pb-3 sm:pl-5">
+              <div className="flex items-center gap-1 rounded-full bg-surface p-1 shadow-sm ring-1 ring-ink/8">
+                {HERO_SLIDES.map((s, idx) => {
+                  const active = idx === slideIdx;
+                  return (
+                    <button
+                      key={s.src}
+                      type="button"
+                      aria-label={`Select ${s.project}`}
+                      onClick={() => setSlideIdx(idx)}
+                      className={`relative rounded-full px-3 py-1.5 font-mono-num text-[11px] font-bold transition ${
+                        active ? "text-white" : "text-ink/55 hover:text-ink"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="heroSlideDock"
+                          transition={{
+                            type: "spring",
+                            stiffness: 360,
+                            damping: 30,
+                          }}
+                          className="absolute inset-0 rounded-full bg-brand"
+                        />
+                      )}
+                      <span className="relative z-10">0{idx + 1}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
