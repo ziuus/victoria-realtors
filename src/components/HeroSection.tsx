@@ -155,16 +155,16 @@ export default function HeroSection() {
         initial={{ opacity: 0, x: 24 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="hero-sketch-parallax pointer-events-none absolute top-10 -right-10 z-0 hidden h-[420px] w-[560px] select-none will-change-transform md:block lg:top-10 lg:-right-4 lg:h-[520px] lg:w-[700px] xl:right-6"
+        className="hero-sketch-parallax pointer-events-none absolute top-14 -right-6 z-0 hidden h-[360px] w-[540px] select-none will-change-transform lg:block lg:top-14 lg:-right-2 lg:h-[430px] lg:w-[660px] xl:right-2"
       >
-        <div className="relative h-full w-full [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_78%)]">
+        <div className="relative h-full w-full [mask-image:radial-gradient(ellipse_80%_75%_at_68%_48%,black_34%,transparent_80%)]">
           <Image
-            src="/img/hero-sketch.jpg"
+            src="/img/hero-sketch-v2.jpg"
             alt=""
             fill
             priority
-            sizes="700px"
-            className="object-contain opacity-[0.46] mix-blend-multiply"
+            sizes="660px"
+            className="object-contain object-right opacity-[0.42] mix-blend-multiply"
           />
         </div>
       </motion.div>

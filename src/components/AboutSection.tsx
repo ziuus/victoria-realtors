@@ -1,27 +1,25 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import NumberFlow from "@number-flow/react";
 import { useInView } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { HERO_SLIDES, PROJECTS, STATS } from "@/data/victoria";
 import ParticleField from "@/components/ParticleField";
 import { ScrollReveal } from "@/components/ui/MotionPrimitives";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CLEAN_REEL = [
-  ...HERO_SLIDES.map((s) => ({
+const ARCHITECTURAL_SLICES = [
+  ...HERO_SLIDES.slice(0, 3).map((s) => ({
     src: s.src,
     title: s.project,
     location: s.location,
   })),
-  ...PROJECTS.filter((p) =>
-    ["nayanam", "udayam", "dhivyam", "swaram", "tanima"].includes(p.id)
-  ).map((p) => ({
+  ...PROJECTS.filter((p) => ["udayam", "sarovaram"].includes(p.id)).map((p) => ({
     src: p.image,
     title: p.name,
     location: `${p.area}, ${p.district}`,
@@ -30,9 +28,10 @@ const CLEAN_REEL = [
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const reelWrapRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const statsInView = useInView(statsRef, { once: true, amount: 0.4 });
+  const [activeSlice, setActiveSlice] = useState(0);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -70,32 +69,17 @@ export default function AboutSection() {
         }
       );
 
-      gsap.fromTo(
-        ".about-reel-single",
-        { xPercent: 4 },
-        {
-          xPercent: -36,
-          force3D: true,
-          ease: "none",
-          scrollTrigger: {
-            trigger: reelWrapRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.9,
-          },
-        }
-      );
-
-      gsap.utils.toArray<HTMLElement>(".about-reel-card").forEach((card, idx) => {
+      gsap.utils.toArray<HTMLElement>(".about-slice-parallax").forEach((slice, idx) => {
+        const shift = idx % 2 === 0 ? 22 : -22;
         gsap.fromTo(
-          card,
-          { y: idx % 2 === 0 ? 18 : -18 },
+          slice,
+          { y: shift },
           {
-            y: idx % 2 === 0 ? -18 : 18,
+            y: -shift,
             force3D: true,
             ease: "none",
             scrollTrigger: {
-              trigger: reelWrapRef.current,
+              trigger: galleryRef.current,
               start: "top bottom",
               end: "bottom top",
               scrub: 0.9,
@@ -162,30 +146,76 @@ export default function AboutSection() {
         </div>
       </div>
 
-      {/* Scroll-Scrubbed Villa Filmstrip */}
+      {/* Interactive Expanding Architectural Slices (Desktop) & Swipeable Track (Mobile) */}
       <div
-        ref={reelWrapRef}
-        className="relative z-10 mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+        ref={galleryRef}
+        className="relative z-10 mx-auto mt-14 max-w-[88rem] px-5 sm:px-8 lg:px-14"
       >
-        <div className="about-reel-single flex w-max gap-4 will-change-transform sm:gap-5">
-          {CLEAN_REEL.map((item) => (
-            <div
-              key={item.title}
-              className="about-reel-card group relative aspect-[16/10] w-[250px] shrink-0 overflow-hidden rounded-2xl bg-ink will-change-transform sm:w-[340px]"
-            >
-              <Image
-                src={item.src}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 250px, 340px"
-                className="origin-bottom scale-[1.12] object-cover transition duration-500 group-hover:scale-[1.16]"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 pt-8 pb-3.5 text-white">
-                <div className="text-xs font-bold">{item.title}</div>
-                <div className="text-[11px] text-white/75">{item.location}</div>
-              </div>
-            </div>
-          ))}
+        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:h-[380px] lg:gap-4 lg:overflow-visible lg:pb-0">
+          {ARCHITECTURAL_SLICES.map((item, idx) => {
+            const isActive = activeSlice === idx;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                onMouseEnter={() => setActiveSlice(idx)}
+                onFocus={() => setActiveSlice(idx)}
+                onClick={() => setActiveSlice(idx)}
+                className={`about-slice-parallax group relative h-[260px] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-ink text-left transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:w-[320px] lg:h-full lg:w-auto lg:shrink ${
+                  isActive ? "lg:flex-[3.2]" : "lg:flex-[0.85]"
+                }`}
+              >
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 1024px) 78vw, 560px"
+                  className={`object-cover transition-transform duration-700 ${
+                    isActive ? "scale-[1.03]" : "scale-[1.12] opacity-85 group-hover:opacity-100"
+                  }`}
+                />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-500 ${
+                    isActive ? "opacity-100" : "opacity-75 lg:opacity-60"
+                  }`}
+                />
+
+                {/* Vertical Index Badge when Collapsed on Desktop */}
+                <span
+                  className={`font-mono-num absolute top-5 left-5 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all duration-300 ${
+                    isActive
+                      ? "bg-brand text-white"
+                      : "bg-white/15 text-white backdrop-blur-sm"
+                  }`}
+                >
+                  0{idx + 1}
+                </span>
+
+                {/* Caption */}
+                <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
+                  <div
+                    className={`font-display font-bold transition-all duration-500 ${
+                      isActive
+                        ? "text-xl sm:text-2xl"
+                        : "text-base lg:truncate lg:text-sm"
+                    }`}
+                  >
+                    {item.title}
+                  </div>
+                  <div
+                    className={`mt-1 flex items-center gap-1.5 text-xs text-white/80 transition-all duration-500 ${
+                      isActive
+                        ? "translate-y-0 opacity-100"
+                        : "lg:translate-y-2 lg:opacity-0"
+                    }`}
+                  >
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" />
+                    <span>{item.location}</span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>
