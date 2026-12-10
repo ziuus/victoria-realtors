@@ -70,7 +70,7 @@ export default function AboutSection() {
       );
 
       gsap.utils.toArray<HTMLElement>(".about-slice-parallax").forEach((slice, idx) => {
-        const shift = idx % 2 === 0 ? 22 : -22;
+        const shift = idx % 2 === 0 ? 18 : -18;
         gsap.fromTo(
           slice,
           { y: shift },
@@ -87,6 +87,93 @@ export default function AboutSection() {
           }
         );
       });
+
+      // Architectural pillars dropping to the ground with synchronized dust puff on impact
+      const pillars = gsap.utils.toArray<HTMLElement>(".pillar-drop-item");
+      if (pillars.length && galleryRef.current) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: galleryRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+
+        pillars.forEach((pillar, idx) => {
+          const startAt = idx * 0.11;
+          const dustLeft = pillar.parentElement?.querySelector(".pillar-dust-l");
+          const dustRight = pillar.parentElement?.querySelector(".pillar-dust-r");
+          const dustCenter = pillar.parentElement?.querySelector(".pillar-dust-c");
+          const groundShadow = pillar.parentElement?.querySelector(".pillar-ground-shadow");
+
+          tl.fromTo(
+            pillar,
+            { y: -150, scaleY: 1.05, opacity: 0 },
+            {
+              y: 0,
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.72,
+              ease: "bounce.out",
+              force3D: true,
+            },
+            startAt
+          );
+
+          if (groundShadow) {
+            tl.fromTo(
+              groundShadow,
+              { scaleX: 0.35, opacity: 0 },
+              { scaleX: 1, opacity: 1, duration: 0.28, ease: "power2.out" },
+              startAt + 0.24
+            );
+          }
+
+          if (dustLeft && dustRight && dustCenter) {
+            tl.fromTo(
+              dustLeft,
+              { x: 0, y: 0, scale: 0.35, opacity: 0 },
+              {
+                x: -44,
+                y: -18,
+                scale: 1.65,
+                opacity: 0,
+                duration: 0.85,
+                ease: "power2.out",
+                startAt: { opacity: 0.75 },
+              },
+              startAt + 0.26
+            )
+              .fromTo(
+                dustRight,
+                { x: 0, y: 0, scale: 0.35, opacity: 0 },
+                {
+                  x: 44,
+                  y: -18,
+                  scale: 1.65,
+                  opacity: 0,
+                  duration: 0.85,
+                  ease: "power2.out",
+                  startAt: { opacity: 0.75 },
+                },
+                startAt + 0.26
+              )
+              .fromTo(
+                dustCenter,
+                { y: 4, scale: 0.5, opacity: 0 },
+                {
+                  y: -24,
+                  scale: 1.45,
+                  opacity: 0,
+                  duration: 0.9,
+                  ease: "power2.out",
+                  startAt: { opacity: 0.55 },
+                },
+                startAt + 0.26
+              );
+          }
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -146,74 +233,100 @@ export default function AboutSection() {
         </div>
       </div>
 
-      {/* Interactive Expanding Architectural Slices (Desktop) & Swipeable Track (Mobile) */}
+      {/* Interactive Falling Architectural Pillars (Desktop) & Swipeable Track (Mobile) */}
       <div
         ref={galleryRef}
         className="relative z-10 mx-auto mt-14 max-w-[88rem] px-5 sm:px-8 lg:px-14"
       >
-        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:h-[380px] lg:gap-4 lg:overflow-visible lg:pb-0">
+        {/* Subtle Architectural Ground Datum Line */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-14 bottom-0 left-14 hidden h-px bg-gradient-to-r from-transparent via-ink/15 to-transparent lg:block"
+        />
+
+        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 lg:h-[395px] lg:gap-4 lg:overflow-visible lg:pb-3">
           {ARCHITECTURAL_SLICES.map((item, idx) => {
             const isActive = activeSlice === idx;
             return (
-              <button
+              <div
                 key={item.title}
-                type="button"
-                onMouseEnter={() => setActiveSlice(idx)}
-                onFocus={() => setActiveSlice(idx)}
-                onClick={() => setActiveSlice(idx)}
-                className={`about-slice-parallax group relative h-[260px] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-ink text-left transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:w-[320px] lg:h-full lg:w-auto lg:shrink ${
+                className={`about-slice-parallax relative h-[260px] w-[78vw] shrink-0 snap-start transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:w-[320px] lg:h-full lg:w-auto lg:shrink ${
                   isActive ? "lg:flex-[3.2]" : "lg:flex-[0.85]"
                 }`}
               >
-                <Image
-                  src={item.src}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 1024px) 78vw, 560px"
-                  className={`object-cover transition-transform duration-700 ${
-                    isActive ? "scale-[1.03]" : "scale-[1.12] opacity-85 group-hover:opacity-100"
-                  }`}
-                />
+                {/* Ground Impact Shadow */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-500 ${
-                    isActive ? "opacity-100" : "opacity-75 lg:opacity-60"
-                  }`}
+                  aria-hidden="true"
+                  className="pillar-ground-shadow pointer-events-none absolute -bottom-2.5 inset-x-4 h-3 rounded-full bg-ink/18 blur-md"
                 />
 
-                {/* Vertical Index Badge when Collapsed on Desktop */}
-                <span
-                  className={`font-mono-num absolute top-5 left-5 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all duration-300 ${
-                    isActive
-                      ? "bg-brand text-white"
-                      : "bg-white/15 text-white backdrop-blur-sm"
-                  }`}
+                {/* Ground Impact Dust Puffs (Left, Center, Right) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 -bottom-2 left-0 z-20 flex items-end justify-center overflow-visible"
                 >
-                  0{idx + 1}
-                </span>
-
-                {/* Caption */}
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                  <div
-                    className={`font-display font-bold transition-all duration-500 ${
-                      isActive
-                        ? "text-xl sm:text-2xl"
-                        : "text-base lg:truncate lg:text-sm"
-                    }`}
-                  >
-                    {item.title}
-                  </div>
-                  <div
-                    className={`mt-1 flex items-center gap-1.5 text-xs text-white/80 transition-all duration-500 ${
-                      isActive
-                        ? "translate-y-0 opacity-100"
-                        : "lg:translate-y-2 lg:opacity-0"
-                    }`}
-                  >
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" />
-                    <span>{item.location}</span>
-                  </div>
+                  <span className="pillar-dust-l h-10 w-16 rounded-full bg-stone-400/55 blur-lg opacity-0" />
+                  <span className="pillar-dust-c -mx-4 h-12 w-24 rounded-full bg-stone-300/60 blur-xl opacity-0" />
+                  <span className="pillar-dust-r h-10 w-16 rounded-full bg-stone-400/55 blur-lg opacity-0" />
                 </div>
-              </button>
+
+                <button
+                  type="button"
+                  onMouseEnter={() => setActiveSlice(idx)}
+                  onFocus={() => setActiveSlice(idx)}
+                  onClick={() => setActiveSlice(idx)}
+                  className="pillar-drop-item group relative h-full w-full origin-bottom overflow-hidden rounded-[1.75rem] bg-ink text-left will-change-transform"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 1024px) 78vw, 560px"
+                    className={`object-cover transition-transform duration-700 ${
+                      isActive ? "scale-[1.03]" : "scale-[1.12] opacity-85 group-hover:opacity-100"
+                    }`}
+                  />
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-500 ${
+                      isActive ? "opacity-100" : "opacity-75 lg:opacity-60"
+                    }`}
+                  />
+
+                  {/* Vertical Index Badge */}
+                  <span
+                    className={`font-mono-num absolute top-5 left-5 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all duration-300 ${
+                      isActive
+                        ? "bg-brand text-white"
+                        : "bg-white/15 text-white backdrop-blur-sm"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+
+                  {/* Caption */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
+                    <div
+                      className={`font-display font-bold transition-all duration-500 ${
+                        isActive
+                          ? "text-xl sm:text-2xl"
+                          : "text-base lg:truncate lg:text-sm"
+                      }`}
+                    >
+                      {item.title}
+                    </div>
+                    <div
+                      className={`mt-1 flex items-center gap-1.5 text-xs text-white/80 transition-all duration-500 ${
+                        isActive
+                          ? "translate-y-0 opacity-100"
+                          : "lg:translate-y-2 lg:opacity-0"
+                      }`}
+                    >
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-brand" />
+                      <span>{item.location}</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
             );
           })}
         </div>
